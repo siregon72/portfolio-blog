@@ -25,6 +25,7 @@ export type Project = {
   readonly technologies: readonly string[];
   readonly image: string | null;
   readonly imageAlt: string;
+  readonly imageUnoptimized?: boolean;
   readonly imageAspectRatio?: number;
   readonly caseStudy?: "2048-reverse-engineering";
   readonly contributions: readonly string[];

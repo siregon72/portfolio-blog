@@ -124,6 +124,7 @@ export default async function ProjectDetailPage({
         <ProjectVisual
           image={project.image}
           alt={project.imageAlt}
+          unoptimized={project.imageUnoptimized}
           aspectRatio={project.imageAspectRatio}
           className={cn(
             "mt-12 sm:mt-16",

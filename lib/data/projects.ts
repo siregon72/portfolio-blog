@@ -70,49 +70,16 @@ export const projects: readonly Project[] = [
       "Rust",
       "Apple Music",
     ],
-    image: "/projects/sonnely/landing-hero.webp",
-    imageAlt: "Apple Music 데스크톱 플레이어 Sonnely의 공식 홈페이지 첫 화면",
-    imageAspectRatio: 1600 / 650,
+    image: "/projects/sonnely/logo-hero-2x.webp",
+    imageAlt: "어두운 배경 위의 Sonnely 로고",
+    imageAspectRatio: 2400 / 1260,
+    imageUnoptimized: true,
     contributions: [
       "Next.js로 웹 플레이어를 만들고 MusicKit JS로 Apple Music 로그인과 음악 재생을 구현했습니다.",
       "Windows와 macOS에서는 Tauri와 Rust로 웹 플레이어를 감싸고 자동 업데이트를 구현했습니다. Linux에서는 보호된 음원을 재생할 수 있도록 Chromium 기반 브라우저의 앱 창에서 플레이어를 엽니다.",
       "Media Session API를 연동해 잠금 화면과 키보드의 미디어 키로 재생을 제어할 수 있도록 했습니다.",
     ],
     troubleshooting: [
-      {
-        title: "한국 차트의 곡을 찾지 못하는 오류",
-        problem:
-          "한국 차트에서 곡을 선택하면 MusicKit이 기본값인 미국 스토어에서 곡 ID를 조회해 NOT_FOUND 오류가 발생했습니다.",
-        solution: '한국 차트를 재생할 때 storefrontId를 "kr"로 지정했습니다.',
-        result:
-          "차트와 재생에 같은 스토어를 사용해 한국 차트의 곡을 재생할 수 있게 됐습니다.",
-      },
-      {
-        title: "전체 재생 시 요청 제한 오류",
-        problem:
-          "곡 ID로 대기열을 만들면 MusicKit이 16곡씩 7개 요청을 동시에 보내 메타데이터를 다시 조회했습니다. Apple 서버가 HTTP 429를 반환하면서 재생이 시작되지 않았습니다.",
-        solution:
-          "setQueue({ songs: ids }) 대신 setQueue({ items })로 이미 불러온 곡 정보를 전달했습니다.",
-        result:
-          "메타데이터를 추가로 요청하지 않고 전체 재생을 시작할 수 있게 됐습니다.",
-      },
-      {
-        title: "대기열에서 같은 곡 구분하기",
-        problem:
-          "곡 ID를 React의 key와 이동 기준으로 사용해 같은 곡을 여러 번 추가하면 선택한 항목을 구분할 수 없었습니다.",
-        solution:
-          "곡 ID 대신 대기열의 위치를 기준으로 항목을 렌더링하고 이동하도록 변경했습니다.",
-        result: "같은 곡이 여러 번 있어도 선택한 항목만 옮길 수 있게 됐습니다.",
-      },
-      {
-        title: "연속 재생 중 가사 동기화",
-        problem:
-          "MusicKit이 하나의 오디오 요소로 여러 곡을 재생해 두 번째 곡부터 audio.currentTime에 이전 곡의 재생 시간이 누적됐습니다. currentPlaybackTime은 초 단위로 반올림돼 가사가 건너뛰기도 했습니다.",
-        solution:
-          "현재 곡의 재생 위치를 별도로 추적하는 시계를 구현하고 이 시간을 기준으로 가사를 갱신했습니다.",
-        result:
-          "곡이 바뀌어도 이전 곡의 길이만큼 가사가 앞서 나가지 않도록 했습니다.",
-      },
       {
         title: "Electron에서 Tauri로 전환해 설치 용량 줄이기",
         problem:
@@ -139,6 +106,23 @@ export const projects: readonly Project[] = [
           "곡 위에 포인터가 150ms 이상 머물면 MusicKit의 prepareToPlay로 재생 정보를 미리 불러오고 setQueue에서 준비된 항목을 재사용했습니다. 최대 30곡의 정보를 10분간 캐시하고 앱을 사용하는 동안 5초마다 작은 요청을 보내 연결을 유지했습니다.",
         result:
           "미리 불러온 곡을 클릭하면 재생 정보를 다시 조회하거나 서버에 새로 연결할 필요 없이 재생을 시작할 수 있게 됐습니다.",
+      },
+      {
+        title: "전체 재생 시 요청 제한 오류",
+        problem:
+          "곡 ID로 대기열을 만들면 MusicKit이 16곡씩 7개 요청을 동시에 보내 메타데이터를 다시 조회했습니다. Apple 서버가 HTTP 429를 반환하면서 재생이 시작되지 않았습니다.",
+        solution:
+          "setQueue({ songs: ids }) 대신 setQueue({ items })로 이미 불러온 곡 정보를 전달했습니다.",
+        result:
+          "메타데이터를 추가로 요청하지 않고 전체 재생을 시작할 수 있게 됐습니다.",
+      },
+      {
+        title: "대기열에서 같은 곡 구분하기",
+        problem:
+          "곡 ID를 React의 key와 이동 기준으로 사용해 같은 곡을 여러 번 추가하면 선택한 항목을 구분할 수 없었습니다.",
+        solution:
+          "곡 ID 대신 대기열의 위치를 기준으로 항목을 렌더링하고 이동하도록 변경했습니다.",
+        result: "같은 곡이 여러 번 있어도 선택한 항목만 옮길 수 있게 됐습니다.",
       },
     ],
   },

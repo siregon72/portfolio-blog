@@ -199,7 +199,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "developer-portfolio",
-    title: "Protfolio Blog",
+    title: "Portfolio Blog",
     englishTitle: "Developer Portfolio",
     summary:
       "프로필, 기술 스택, 수상 내역과 프로젝트 경험을 한곳에서 소개하는 반응형 포트폴리오 웹사이트입니다.",

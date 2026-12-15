@@ -70,9 +70,9 @@ export const projects: readonly Project[] = [
       "Rust",
       "Apple Music",
     ],
-    image: "/projects/sonnely/now-playing-lyrics.png",
-    imageAlt: "Sonnely 재생 화면의 앨범 커버와 현재 구절이 강조된 가사",
-    imageAspectRatio: 2838 / 1776,
+    image: "/projects/sonnely/home.png",
+    imageAlt: "왼쪽에 탐색 메뉴가 있고 오른쪽에 추천 음악이 표시된 Sonnely 홈 화면",
+    imageAspectRatio: 2824 / 1800,
     contributions: [
       "Next.js로 웹 플레이어를 만들고 MusicKit JS로 Apple Music 로그인과 음악 재생을 구현했습니다.",
       "Windows와 macOS에서는 Tauri와 Rust로 웹 플레이어를 감싸고 자동 업데이트를 구현했습니다. Linux에서는 보호된 음원을 재생할 수 있도록 Chromium 기반 브라우저의 앱 창에서 플레이어를 엽니다.",

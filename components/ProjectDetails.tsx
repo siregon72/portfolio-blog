@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ProjectScreenshot } from "@/components/ProjectScreenshot";
 import type { Project } from "@/lib/projects";
 import { DetailSection } from "@/components/DetailSection";
 import { FitAIOverview } from "@/components/FitAIOverview";
@@ -47,14 +46,6 @@ export function ProjectDetails({ project }: { project: Project }) {
               Sonnely로 바꿨습니다.
             </p>
           </div>
-          <ProjectScreenshot
-            src="/projects/sonnely/home.png"
-            alt="왼쪽에 탐색 메뉴가 있고 오른쪽에 추천 음악이 표시된 Sonnely 홈 화면"
-            caption="Apple Music 추천 음악과 보관함을 탐색하는 홈 화면"
-            width={2824}
-            height={1800}
-            fullWidth
-          />
         </DetailSection>
       )}
       {isFitAI && <FitAIOverview />}

@@ -35,11 +35,7 @@ const modes = [
 export function SonnelyOverview() {
   return (
     <>
-      <DetailSection
-        id="overview-heading"
-        label="Overview"
-        title="Loop에서 Sonnely로"
-      >
+      <DetailSection id="overview-heading" label="Overview" title="Sonnely">
         <div className="mt-8 grid items-center gap-6 md:grid-cols-2">
           <ProjectScreenshot
             src="/projects/sonnely/home.webp"
@@ -49,11 +45,11 @@ export function SonnelyOverview() {
             caption="홈 · Apple Music 추천 음악과 보관함을 탐색합니다."
           />
           <p className="leading-7 text-zinc-700 dark:text-zinc-300">
-            처음에는 국내 인디 음악을 올리고 차트를 공유하는 플랫폼 Loop를
-            만들었습니다. 이후 기존 스트리밍 서비스의 음악을 데스크톱에서 듣는
-            앱으로 방향을 바꿨습니다. Spotify 개발 모드에서는 사용자가 5명으로
-            제한돼 Apple MusicKit을 선택했고, 상표권 충돌을 피하기 위해 이름을
-            Sonnely로 바꿨습니다.
+            Sonnely는 Apple Music 보관함과 플레이리스트를 그대로 불러오는
+            데스크톱 플레이어입니다. 몰입 모드에서는 앨범 커버가 화면을 채우고
+            노래에 맞춰 가사에 한 단어씩 색이 입혀집니다. 앨범 커버를 넘기며
+            다음 곡을 고르거나 신곡과 차트, 라디오를 둘러볼 수 있습니다. 앱은
+            무료이며 음악을 들으려면 Apple Music 구독이 필요합니다.
           </p>
         </div>
       </DetailSection>

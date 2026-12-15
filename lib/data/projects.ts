@@ -70,9 +70,9 @@ export const projects: readonly Project[] = [
       "Rust",
       "Apple Music",
     ],
-    image: "/projects/sonnely/logo-hero.webp",
-    imageAlt: "어두운 배경 위에 흰색으로 표시된 Sonnely 로고",
-    imageAspectRatio: 782 / 416,
+    image: "/projects/sonnely/landing-hero.webp",
+    imageAlt: "Apple Music 데스크톱 플레이어 Sonnely의 공식 홈페이지 첫 화면",
+    imageAspectRatio: 1600 / 650,
     contributions: [
       "Next.js로 웹 플레이어를 만들고 MusicKit JS로 Apple Music 로그인과 음악 재생을 구현했습니다.",
       "Windows와 macOS에서는 Tauri와 Rust로 웹 플레이어를 감싸고 자동 업데이트를 구현했습니다. Linux에서는 보호된 음원을 재생할 수 있도록 Chromium 기반 브라우저의 앱 창에서 플레이어를 엽니다.",
@@ -114,12 +114,31 @@ export const projects: readonly Project[] = [
           "곡이 바뀌어도 이전 곡의 길이만큼 가사가 앞서 나가지 않도록 했습니다.",
       },
       {
-        title: "초기 Electron 버전의 전곡 재생 오류",
+        title: "Electron에서 Tauri로 전환해 설치 용량 줄이기",
         problem:
-          "초기 Electron 앱에서는 DRM 라이선스 오류로 전곡을 재생할 수 없었습니다.",
-        solution: "당시 Electron 빌드에 castLabs VMP 서명을 적용했습니다.",
+          "castLabs Electron 앱은 Chromium을 함께 배포해 설치 파일이 컸습니다. 전곡 재생에 필요한 VMP 서명도 npm install을 실행할 때마다 다시 해야 했고, 매달 토큰을 재인증해야 했습니다.",
+        solution:
+          "2026년 12월 9일에 데스크톱 앱을 Tauri 2로 다시 만들었습니다. Windows에서는 WebView2로, macOS에서는 WKWebView로 웹 앱을 불러옵니다. Windows에서는 Edge의 Widevine으로 VMP 서명 없이 전곡을 재생할 수 있습니다.",
         result:
-          "서명한 Electron 앱에서 전곡 재생을 확인했습니다. 이후 Windows와 macOS 앱은 Tauri로 전환했습니다.",
+          "Windows 설치 파일은 전환 당시 약 1.5MB로 줄었고 현재는 약 2.2MB입니다. 배포 과정에서 VMP 서명 단계도 사라졌습니다.",
+      },
+      {
+        title: "단어별 가사 표시가 끊기는 현상",
+        problem:
+          "재생 위치를 100ms마다 React 상태에 기록하면서 가사 화면 전체가 매번 다시 렌더링됐습니다. 시간이 지날수록 단어에 색이 채워지는 동작이 끊겼습니다.",
+        solution:
+          "현재 가사 줄이 바뀔 때만 React가 가사 화면을 다시 렌더링하도록 했습니다. 단어별 진행률과 간주를 나타내는 점은 requestAnimationFrame으로 재생 시간에 맞춰 DOM에 직접 그렸습니다.",
+        result:
+          "가사 화면 전체를 반복해서 렌더링하지 않아도 단어마다 색이 부드럽게 채워집니다.",
+      },
+      {
+        title: "다음 곡 재생 전 대기 시간 줄이기",
+        problem:
+          "곡을 클릭한 뒤에야 재생 정보를 조회했고, Apple 재생 서버에 새로 연결하는 데 2~5초가 걸렸습니다. 약 10초 동안 요청이 없으면 별도 알림 없이 연결이 끊겨 다음 요청에서 ‘Failed to fetch’ 오류가 발생했습니다.",
+        solution:
+          "곡 위에 포인터가 150ms 이상 머물면 MusicKit의 prepareToPlay로 재생 정보를 미리 불러오고 setQueue에서 준비된 항목을 재사용했습니다. 최대 30곡의 정보를 10분간 캐시하고 앱을 사용하는 동안 5초마다 작은 요청을 보내 연결을 유지했습니다.",
+        result:
+          "미리 불러온 곡을 클릭하면 재생 정보를 다시 조회하거나 서버에 새로 연결할 필요 없이 재생을 시작할 수 있게 됐습니다.",
       },
     ],
   },

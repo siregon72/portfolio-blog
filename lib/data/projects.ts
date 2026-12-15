@@ -56,13 +56,11 @@ export const projects: readonly Project[] = [
       "Sonnely는 Windows, macOS, Linux에서 사용할 수 있는 오픈 소스 Apple Music 클라이언트입니다. 홈에서 추천 음악을 탐색하고, 재생 화면에서 곡의 진행에 맞춰 가사를 따라갈 수 있습니다.",
     year: "2026.12.05 ~ 현재",
     status: "개발 중",
-    links: [
-      {
-        label: "GitHub · AGPL-3.0",
-        href: "https://github.com/sonnelyapp/sonnely",
-      },
-      { label: "sonnely.app", href: "https://sonnely.app" },
-    ],
+    openSource: {
+      license: "AGPL-3.0",
+      githubUrl: "https://github.com/sonnelyapp/sonnely",
+    },
+    links: [{ label: "sonnely.app", href: "https://sonnely.app" }],
     technologies: [
       "Next.js",
       "React",

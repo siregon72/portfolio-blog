@@ -1,3 +1,6 @@
+import { OpenSourceBadge } from "@/components/OpenSourceBadge";
+import { TechnologyIcon } from "@/components/TechnologyIcon";
+import { getTechnology } from "@/lib/technologies";
 import type { Metadata } from "next";
 import { ExternalLink } from "@/components/ExternalLink";
 import Link from "next/link";
@@ -77,9 +80,21 @@ export default async function ProjectDetailPage({
           <p className="mt-6 max-w-3xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">
             {project.description}
           </p>
-          {project.links && (
-            <div className="mt-5 flex flex-wrap gap-5 text-sm font-medium">
-              {project.links.map(({ href, label }) => (
+          {(project.openSource || project.links) && (
+            <div className="mt-5 flex flex-wrap items-center gap-5 text-sm font-medium">
+              {project.openSource && (
+                <ExternalLink
+                  href={project.openSource.githubUrl}
+                  className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-4 py-2 transition-colors hover:bg-zinc-100 focus-visible:ring-2 focus-visible:ring-ring dark:border-zinc-700 dark:hover:bg-zinc-800"
+                >
+                  <TechnologyIcon
+                    technology={getTechnology("GitHub")}
+                    size={18}
+                  />
+                  GitHub에서 보기
+                </ExternalLink>
+              )}
+              {project.links?.map(({ href, label }) => (
                 <ExternalLink
                   key={href}
                   href={href}
@@ -95,9 +110,14 @@ export default async function ProjectDetailPage({
             className="mt-6"
           />
         </div>
-        <span className="w-fit rounded-full border border-zinc-200 px-4 py-2 text-sm text-zinc-600 sm:justify-self-end dark:border-zinc-800 dark:text-zinc-400">
-          {project.status}
-        </span>
+        <div className="flex flex-wrap items-center gap-2 sm:justify-self-end">
+          {project.openSource && (
+            <OpenSourceBadge license={project.openSource.license} />
+          )}
+          <span className="w-fit rounded-full border border-zinc-200 px-4 py-2 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+            {project.status}
+          </span>
+        </div>
       </header>
 
       {!project.caseStudy && (

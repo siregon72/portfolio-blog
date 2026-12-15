@@ -22,7 +22,7 @@ export default function ProfileSection() {
             안녕하세요,
             <br />
             <span className="inline-block bg-linear-to-r from-zinc-950 to-zinc-950/20 bg-clip-text text-transparent dark:from-white dark:to-white/20">
-              보안 엔지니어&nbsp;
+              네트워크 보안 엔지니어&nbsp;
             </span>
             최시훈입니다.
           </h1>

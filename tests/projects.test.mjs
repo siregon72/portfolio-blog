@@ -14,8 +14,7 @@ registerHooks({
   },
 });
 
-const { getProject, projects, projectSections } =
-  await import("../lib/projects.ts");
+const { getProject, projects } = await import("../lib/projects.ts");
 
 test("each project has a unique route and an existing local image", () => {
   assert.equal(new Set(projects.map(({ slug }) => slug)).size, projects.length);
@@ -41,16 +40,9 @@ test("unknown and prototype-like slugs never resolve to a project", () => {
   }
 });
 
-test("sections keep every project exactly once, with featured projects first", () => {
-  const listedSlugs = projectSections.flatMap(({ projects: items }) =>
-    items.map(({ slug }) => slug),
-  );
+test("projects appear in portfolio order with featured projects first", () => {
   assert.deepEqual(
-    [...listedSlugs].sort(),
-    projects.map(({ slug }) => slug).sort(),
-  );
-  assert.deepEqual(
-    projectSections[0].projects.map(({ slug }) => slug),
+    projects.map(({ slug }) => slug),
     [
       "sonnely",
       "fitai",
@@ -59,10 +51,10 @@ test("sections keep every project exactly once, with featured projects first", (
       "developer-portfolio",
     ],
   );
-  for (const { projects: items } of projectSections) {
-    assert.equal(new Set(items.map(({ category }) => category)).size, 1);
-    const featured = items.map(({ featured }) => Boolean(featured));
-    assert.deepEqual(featured, [...featured].sort().reverse());
-  }
-  assert.equal(projects[0].slug, "sonnely");
+  assert.deepEqual(
+    projects
+      .filter((project) => project.featured)
+      .map((project) => project.slug),
+    ["sonnely", "fitai"],
+  );
 });

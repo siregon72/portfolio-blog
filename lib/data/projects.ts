@@ -4,7 +4,6 @@ export const projects: readonly Project[] = [
   {
     slug: "sonnely",
     featured: true,
-    category: "project",
     title: "Sonnely",
     englishTitle: "Apple Music Desktop Client",
     summary:
@@ -86,7 +85,6 @@ export const projects: readonly Project[] = [
   {
     slug: "fitai",
     featured: true,
-    category: "project",
     title: "FitAI",
     englishTitle: "AI Virtual Fitting & Styling",
     summary:
@@ -129,7 +127,6 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "2048-reverse-engineering",
-    category: "project",
     title: "2048 Reverse Engineering & Binary Patching",
     englishTitle: "Reverse Engineering",
     summary:
@@ -147,7 +144,6 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "soundmotion",
-    category: "project",
     title: "Sound Motion",
     englishTitle: "SoundMotion",
     summary:
@@ -203,7 +199,6 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "developer-portfolio",
-    category: "project",
     title: "Protfolio Blog",
     englishTitle: "Developer Portfolio",
     summary:
@@ -217,63 +212,6 @@ export const projects: readonly Project[] = [
     imageAlt: "포트폴리오 웹사이트의 다크 모드 홈 화면",
     imageAspectRatio: 2842 / 1712,
     contributions: [],
-    troubleshooting: [],
-  },
-  {
-    slug: "ctf-writeup-manager",
-    category: "subproject",
-    title: "CTF Writeup Manager",
-    englishTitle: "CTF Writeup Manager",
-    summary:
-      "CTF 문제 풀이를 분야별로 기록하고 관리하는 Flask 기반 웹앱입니다.",
-    description:
-      "CTF 문제의 이름과 분야, 풀이 과정을 한곳에 기록하고 관리하는 웹 애플리케이션입니다. 문제 풀이를 추가·조회·수정·삭제할 수 있으며, 최신 기록 목록에서 원하는 문제를 선택해 상세 내용을 확인할 수 있습니다.",
-    year: "2026",
-    status: "구현 완료",
-    technologies: ["Python", "Flask", "Tailwind CSS"],
-    image: "/projects/ctf-writeup-manager.png",
-    imageAlt: "CTF Writeup Manager의 Reversing 문제 풀이 상세 화면",
-    contributions: [
-      "Flask 라우트와 SQLite를 사용해 풀이 기록의 추가·조회·수정·삭제 기능을 구현했습니다.",
-      "Reversing, Pwn, Web, Crypto, Forensics 분야로 기록을 분류하고 최신 기록부터 목록에 표시했습니다.",
-      "문제 목록에서 항목을 선택하면 풀이 상세 화면을 볼 수 있도록 구성했습니다.",
-      "기록이 없을 때 안내 화면을 표시하고, 존재하지 않는 기록 요청은 404로 처리했습니다.",
-      "조회와 데이터 변경에 SQL 매개변수 바인딩을 적용하고, Tailwind CSS로 반응형 화면을 구성했습니다.",
-    ],
-    learnings: [
-      "Flask 라우트와 SQLite를 연결해 데이터의 추가·조회·수정·삭제가 처리되는 흐름을 익혔습니다.",
-      "SQL 매개변수 바인딩을 적용하며 사용자 입력과 SQL 쿼리를 분리해 안전하게 처리하는 방법을 배웠습니다.",
-      "기록 목록과 상세 화면을 구성하며, 빈 목록과 잘못된 요청에 대한 사용자 안내도 함께 설계했습니다.",
-    ],
-    troubleshooting: [],
-  },
-  {
-    slug: "simplechat",
-    category: "subproject",
-    title: "Simple Chat",
-    englishTitle: "SimpleChat",
-    summary:
-      "Java Socket과 Thread로 구현한 콘솔 기반 실시간 1:1 채팅 프로그램입니다.",
-    description:
-      "Java의 Socket과 ServerSocket을 활용한 콘솔 기반 1:1 채팅 프로그램입니다. ChatServer가 5001번 포트에서 클라이언트 접속을 기다리고, 연결 후에는 서버와 클라이언트가 TCP 소켓의 입출력 스트림으로 메시지를 주고받습니다. 수신 작업을 별도 스레드에서 실행해 메시지를 받으면서도 직접 입력하고 전송할 수 있도록 구현했습니다.",
-    year: "2026",
-    status: "구현 완료",
-    technologies: ["Java"],
-    image: "/projects/simplechat.png",
-    imageAlt:
-      "SimpleChat 서버와 클라이언트 콘솔에서 test와 test2 메시지를 주고받는 실행 화면",
-    imageAspectRatio: 2916 / 530,
-    contributions: [
-      "ServerSocket으로 5001번 포트에 채팅 서버를 열고 클라이언트 접속을 기다리도록 구현했습니다.",
-      "Socket으로 서버와 클라이언트를 연결하고 입출력 스트림을 사용한 양방향 통신을 구현했습니다.",
-      "BufferedReader로 상대방의 메시지를 수신하고 PrintWriter로 콘솔에서 입력한 메시지를 전송했습니다.",
-      "메시지 수신 작업을 별도의 Thread로 분리해 수신과 사용자 입력을 동시에 처리했습니다.",
-    ],
-    learnings: [
-      "서버의 접속 대기부터 클라이언트 연결까지 TCP 소켓 통신의 기본 흐름을 이해했습니다.",
-      "입출력 스트림을 통해 서버와 클라이언트 사이에 메시지가 전달되는 방식을 학습했습니다.",
-      "스레드를 활용해 메시지 수신과 사용자 입력을 동시에 처리하는 방식을 경험했습니다.",
-    ],
     troubleshooting: [],
   },
 ];

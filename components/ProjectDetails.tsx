@@ -10,15 +10,10 @@ export function ProjectDetails({ project }: { project: Project }) {
     return <ReverseEngineeringDetails />;
   }
 
-  const { contributions, learnings = [], troubleshooting } = project;
+  const { contributions, troubleshooting } = project;
   const isFitAI = project.slug === "fitai";
 
-  if (
-    !isFitAI &&
-    !contributions.length &&
-    !learnings.length &&
-    !troubleshooting.length
-  ) {
+  if (!isFitAI && !contributions.length && !troubleshooting.length) {
     return null;
   }
 
@@ -31,23 +26,9 @@ export function ProjectDetails({ project }: { project: Project }) {
         <DetailSection
           id="contribution-heading"
           label="What I did"
-          title={
-            project.category === "subproject"
-              ? "주요 기능 및 구현"
-              : "주요 기여"
-          }
+          title="주요 기여"
         >
           <DetailList items={contributions} />
-        </DetailSection>
-      )}
-
-      {learnings.length > 0 && (
-        <DetailSection
-          id="learnings-heading"
-          label="What I learned"
-          title="배운 점"
-        >
-          <DetailList items={learnings} />
         </DetailSection>
       )}
 

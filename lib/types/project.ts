@@ -16,6 +16,7 @@ export type Project = {
   readonly summary: string;
   readonly description: string;
   readonly year: string;
+  readonly links?: readonly { readonly label: string; readonly href: string }[];
   readonly status: string;
   readonly technologies: readonly string[];
   readonly image: string | null;

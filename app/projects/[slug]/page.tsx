@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ExternalLink } from "@/components/ExternalLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -76,6 +77,19 @@ export default async function ProjectDetailPage({
           <p className="mt-6 max-w-3xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">
             {project.description}
           </p>
+          {project.links && (
+            <div className="mt-5 flex flex-wrap gap-5 text-sm font-medium">
+              {project.links.map(({ href, label }) => (
+                <ExternalLink
+                  key={href}
+                  href={href}
+                  className="underline underline-offset-4"
+                >
+                  {label}
+                </ExternalLink>
+              ))}
+            </div>
+          )}
           <TechnologyBadges
             technologies={project.technologies}
             className="mt-6"

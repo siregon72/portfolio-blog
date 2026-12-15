@@ -51,7 +51,13 @@ test("sections keep every project exactly once, with featured projects first", (
   );
   assert.deepEqual(
     projectSections[0].projects.map(({ slug }) => slug),
-    ["fitai", "2048-reverse-engineering", "soundmotion", "developer-portfolio"],
+    [
+      "fitai",
+      "sonnely",
+      "2048-reverse-engineering",
+      "soundmotion",
+      "developer-portfolio",
+    ],
   );
   for (const { projects: items } of projectSections) {
     assert.equal(new Set(items.map(({ category }) => category)).size, 1);

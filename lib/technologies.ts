@@ -6,6 +6,12 @@ export type Technology = {
 };
 
 const technologyCatalog: Record<string, Technology> = {
+  tauri: { name: "Tauri", icon: "/icons/tauri.svg" },
+  applemusic: {
+    name: "Apple Music",
+    icon: "/icons/applemusic.svg",
+    iconClassName: "dark:invert",
+  },
   assembly: { name: "Assembly", text: "ASM" },
   c: { name: "C", icon: "/icons/c.svg" },
   "next.js": { name: "Next.js", icon: "/icons/nextjs.svg" },

@@ -41,4 +41,10 @@ export const awards = [
     award: "장려상",
     category: "교외 대회",
   },
+  {
+    year: "2026",
+    event: "한국공항보안 대국민 AI 디지털 이미지 공모전",
+    award: "장려상",
+    category: "교외 대회",
+  },
 ] as const;

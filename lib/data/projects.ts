@@ -2,56 +2,13 @@ import type { Project } from "@/lib/types/project";
 
 export const projects: readonly Project[] = [
   {
-    slug: "fitai",
-    featured: true,
-    category: "project",
-    title: "FitAI",
-    englishTitle: "AI Virtual Fitting & Styling",
-    summary:
-      "내 사진과 원하는 옷으로 착용 모습을 미리 확인하고, 옷장 관리와 AI 상담으로 코디를 탐색하는 Flutter 기반 앱입니다.",
-    description:
-      "FitAI는 전신 사진과 의류 이미지를 활용해 착용 모습을 미리 확인할 수 있는 AI 가상 피팅 앱입니다. 홈, 옷장, 가상 피팅, AI 채팅, 마이페이지로 화면을 구성하고, 옷장에 등록한 아이템을 선택해 피팅하거나 생성 결과를 저장할 수 있도록 구현했습니다. Gemini로 피팅 이미지를 생성하고 인물 유지와 의류 적용 여부를 검증하며, OpenAI API를 활용해 이전 대화를 참고하는 패션 스타일링 상담을 제공합니다.",
-    year: "2026",
-    status: "개발·개선 중",
-    technologies: ["Flutter", "Dart", "TypeScript", "Gemini API", "OpenAI API"],
-    image: "/projects/fitai.png",
-    imageAlt: "FitAI 로고와 AI 가상 피팅 앱의 모바일 화면 목업",
-    imageAspectRatio: 1920 / 1080,
-    contributions: [
-      "Flutter로 주요 화면과 이미지 선택 흐름을 구현하고, 화면을 이동해도 피팅 선택 상태가 유지되도록 관리했습니다.",
-      "전신 사진과 최대 두 개의 의류 이미지를 활용한 가상 피팅을 구현하고, 생성 결과를 검증한 뒤 필요한 경우 다시 생성하도록 구성했습니다.",
-      "Supabase Edge Functions에서 AI API 호출과 비밀 키를 관리하도록 앱과 서버의 역할을 분리했습니다.",
-      "옷장 데이터와 피팅 결과를 기기에 저장하고, 앱을 다시 실행해도 복원할 수 있도록 구현했습니다.",
-      "완료된 질문과 답변을 다음 요청에 전달해 상담 맥락을 유지하고, 실패한 요청을 중복 없이 재시도하도록 구성했습니다.",
-    ],
-    troubleshooting: [
-      {
-        title: "원본 사진 그대로 반환 차단",
-        problem:
-          "AI가 옷을 입히지 않고 원본 사진을 그대로 반환해도 성공으로 처리되는 문제가 있었습니다.",
-        solution:
-          "생성된 이미지의 Base64 데이터를 업로드한 인물·의류·추가 의류 이미지와 비교해, 입력과 동일한 이미지라면 결과로 사용하지 않고 보정 지시를 설정해 다시 생성하도록 처리했습니다.",
-        result:
-          "원본과 같은 이미지는 결과로 노출되지 않고, 수정 지시와 함께 자동으로 다시 생성되도록 했습니다.",
-      },
-      {
-        title: "피팅 응답 속도 개선",
-        problem:
-          "생성·검증·재생성이 이어지면서 응답이 지연되고, 120초를 초과하는 경우가 발생했습니다.",
-        solution:
-          "검증 모델을 Gemini 2.5 Flash에서 3.5 Flash-Lite로 교체하고 thinkingLevel을 minimal로 설정했습니다. 전체 처리 기한을 85초로 두어 남은 시간이 30초 미만이면 재생성을 중단하고, 입력 이미지는 최대 너비 1800px·품질 88로 압축해 전송했습니다.",
-        result:
-          "배포 서버에서 5회 측정한 결과, 평균 응답 시간을 22.2초로 단축했습니다.",
-      },
-    ],
-  },
-  {
     slug: "sonnely",
+    featured: true,
     category: "project",
     title: "Sonnely",
     englishTitle: "Apple Music Desktop Client",
     summary:
-      "Windows, macOS, Linux에서 Apple Music을 듣고 재생에 맞춰 가사를 볼 수 있는 오픈 소스 데스크톱 앱입니다. AGPL-3.0으로 소스 코드를 공개했습니다.",
+      "Windows, macOS, Linux에서 Apple Music을 듣고 재생에 맞춰 가사를 볼 수 있는 오픈 소스 데스크톱 앱입니다.",
     description:
       "Sonnely는 Windows, macOS, Linux에서 사용할 수 있는 오픈 소스 Apple Music 클라이언트입니다. 홈에서 추천 음악을 탐색하고, 재생 화면에서 곡의 진행에 맞춰 가사를 따라갈 수 있습니다.",
     year: "2026.12.05 ~ 현재",
@@ -123,6 +80,50 @@ export const projects: readonly Project[] = [
         solution:
           "곡 ID 대신 대기열의 위치를 기준으로 항목을 렌더링하고 이동하도록 변경했습니다.",
         result: "같은 곡이 여러 번 있어도 선택한 항목만 옮길 수 있게 됐습니다.",
+      },
+    ],
+  },
+  {
+    slug: "fitai",
+    featured: true,
+    category: "project",
+    title: "FitAI",
+    englishTitle: "AI Virtual Fitting & Styling",
+    summary:
+      "내 사진과 원하는 옷으로 착용 모습을 미리 확인하고, 옷장 관리와 AI 상담으로 코디를 탐색하는 Flutter 기반 앱입니다.",
+    description:
+      "FitAI는 전신 사진과 의류 이미지를 활용해 착용 모습을 미리 확인할 수 있는 AI 가상 피팅 앱입니다. 홈, 옷장, 가상 피팅, AI 채팅, 마이페이지로 화면을 구성하고, 옷장에 등록한 아이템을 선택해 피팅하거나 생성 결과를 저장할 수 있도록 구현했습니다. Gemini로 피팅 이미지를 생성하고 인물 유지와 의류 적용 여부를 검증하며, OpenAI API를 활용해 이전 대화를 참고하는 패션 스타일링 상담을 제공합니다.",
+    year: "2026",
+    status: "개발·개선 중",
+    technologies: ["Flutter", "Dart", "TypeScript", "Gemini API", "OpenAI API"],
+    image: "/projects/fitai.png",
+    imageAlt: "FitAI 로고와 AI 가상 피팅 앱의 모바일 화면 목업",
+    imageAspectRatio: 1920 / 1080,
+    contributions: [
+      "Flutter로 주요 화면과 이미지 선택 흐름을 구현하고, 화면을 이동해도 피팅 선택 상태가 유지되도록 관리했습니다.",
+      "전신 사진과 최대 두 개의 의류 이미지를 활용한 가상 피팅을 구현하고, 생성 결과를 검증한 뒤 필요한 경우 다시 생성하도록 구성했습니다.",
+      "Supabase Edge Functions에서 AI API 호출과 비밀 키를 관리하도록 앱과 서버의 역할을 분리했습니다.",
+      "옷장 데이터와 피팅 결과를 기기에 저장하고, 앱을 다시 실행해도 복원할 수 있도록 구현했습니다.",
+      "완료된 질문과 답변을 다음 요청에 전달해 상담 맥락을 유지하고, 실패한 요청을 중복 없이 재시도하도록 구성했습니다.",
+    ],
+    troubleshooting: [
+      {
+        title: "원본 사진 그대로 반환 차단",
+        problem:
+          "AI가 옷을 입히지 않고 원본 사진을 그대로 반환해도 성공으로 처리되는 문제가 있었습니다.",
+        solution:
+          "생성된 이미지의 Base64 데이터를 업로드한 인물·의류·추가 의류 이미지와 비교해, 입력과 동일한 이미지라면 결과로 사용하지 않고 보정 지시를 설정해 다시 생성하도록 처리했습니다.",
+        result:
+          "원본과 같은 이미지는 결과로 노출되지 않고, 수정 지시와 함께 자동으로 다시 생성되도록 했습니다.",
+      },
+      {
+        title: "피팅 응답 속도 개선",
+        problem:
+          "생성·검증·재생성이 이어지면서 응답이 지연되고, 120초를 초과하는 경우가 발생했습니다.",
+        solution:
+          "검증 모델을 Gemini 2.5 Flash에서 3.5 Flash-Lite로 교체하고 thinkingLevel을 minimal로 설정했습니다. 전체 처리 기한을 85초로 두어 남은 시간이 30초 미만이면 재생성을 중단하고, 입력 이미지는 최대 너비 1800px·품질 88로 압축해 전송했습니다.",
+        result:
+          "배포 서버에서 5회 측정한 결과, 평균 응답 시간을 22.2초로 단축했습니다.",
       },
     ],
   },

@@ -91,7 +91,7 @@ export default async function ProjectDetailPage({
                     technology={getTechnology("GitHub")}
                     size={18}
                   />
-                  GitHub에서 보기
+                  GitHub · {project.openSource.license}
                 </ExternalLink>
               )}
               {project.links?.map(({ href, label }) => (
@@ -111,9 +111,7 @@ export default async function ProjectDetailPage({
           />
         </div>
         <div className="flex flex-wrap items-center gap-2 sm:justify-self-end">
-          {project.openSource && (
-            <OpenSourceBadge license={project.openSource.license} />
-          )}
+          {project.openSource && <OpenSourceBadge />}
           <span className="w-fit rounded-full border border-zinc-200 px-4 py-2 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
             {project.status}
           </span>

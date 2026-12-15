@@ -52,8 +52,8 @@ test("sections keep every project exactly once, with featured projects first", (
   assert.deepEqual(
     projectSections[0].projects.map(({ slug }) => slug),
     [
-      "fitai",
       "sonnely",
+      "fitai",
       "2048-reverse-engineering",
       "soundmotion",
       "developer-portfolio",
@@ -64,5 +64,5 @@ test("sections keep every project exactly once, with featured projects first", (
     const featured = items.map(({ featured }) => Boolean(featured));
     assert.deepEqual(featured, [...featured].sort().reverse());
   }
-  assert.equal(projects[0].slug, "fitai");
+  assert.equal(projects[0].slug, "sonnely");
 });

@@ -19,9 +19,7 @@ export function ProjectCard({ project }: { project: Project }) {
               className="size-5 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-1"
             />
           </h3>
-          {project.openSource && (
-            <OpenSourceBadge license={project.openSource.license} />
-          )}
+          {project.openSource && <OpenSourceBadge />}
         </div>
         <p className="mt-3 leading-7 text-zinc-500 dark:text-zinc-400">
           {project.summary}

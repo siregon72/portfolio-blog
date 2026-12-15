@@ -1,7 +1,7 @@
-export function OpenSourceBadge({ license }: { license: string }) {
+export function OpenSourceBadge() {
   return (
-    <span className="inline-flex shrink-0 items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold tracking-normal text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
-      오픈 소스 · {license}
+    <span className="w-fit rounded-full border border-zinc-200 px-4 py-2 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+      오픈 소스
     </span>
   );
 }

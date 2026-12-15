@@ -2,9 +2,89 @@ import type { Project } from "@/lib/types/project";
 
 export const projects: readonly Project[] = [
   {
+    slug: "sonnely",
+    featured: true,
+    title: "Sonnely",
+    englishTitle: "Apple Music Desktop Client",
+    summary:
+      "Windows, macOS, Linux에서 Apple Music을 듣고 재생에 맞춰 가사를 볼 수 있는 오픈 소스 데스크톱 앱입니다.",
+    description:
+      "Sonnely는 Windows, macOS, Linux에서 사용할 수 있는 오픈 소스 Apple Music 클라이언트입니다. 홈에서 추천 음악을 탐색하고, 재생 화면에서 곡의 진행에 맞춰 가사를 따라갈 수 있습니다.",
+    year: "2026.12.05 ~ 현재",
+    status: "개발 중",
+    openSource: {
+      license: "AGPL-3.0",
+      githubUrl: "https://github.com/sonnelyapp/sonnely",
+    },
+    links: [{ label: "sonnely.app", href: "https://sonnely.app" }],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Tauri",
+      "Rust",
+      "Apple Music",
+    ],
+    image: "/projects/sonnely/logo-hero-2x.webp",
+    imageAlt: "어두운 배경 위의 Sonnely 로고",
+    imageAspectRatio: 2400 / 1260,
+    imageUnoptimized: true,
+    contributions: [
+      "Next.js로 웹 플레이어를 만들고 MusicKit JS로 Apple Music 로그인과 음악 재생을 구현했습니다.",
+      "Windows와 macOS에서는 Tauri와 Rust로 웹 플레이어를 감싸고 자동 업데이트를 구현했습니다. Linux에서는 보호된 음원을 재생할 수 있도록 Chromium 기반 브라우저의 앱 창에서 플레이어를 엽니다.",
+      "Media Session API를 연동해 잠금 화면과 키보드의 미디어 키로 재생을 제어할 수 있도록 했습니다.",
+    ],
+    troubleshooting: [
+      {
+        title: "Electron에서 Tauri로 전환해 설치 용량 줄이기",
+        problem:
+          "castLabs Electron 앱은 Chromium을 함께 배포해 설치 파일이 컸습니다. 전곡 재생에 필요한 VMP 서명도 npm install을 실행할 때마다 다시 해야 했고, 매달 토큰을 재인증해야 했습니다.",
+        solution:
+          "2026년 12월 9일에 데스크톱 앱을 Tauri 2로 다시 만들었습니다. Windows에서는 WebView2로, macOS에서는 WKWebView로 웹 앱을 불러옵니다. Windows에서는 Edge의 Widevine으로 VMP 서명 없이 전곡을 재생할 수 있습니다.",
+        result:
+          "Windows 설치 파일은 전환 당시 약 1.5MB로 줄었고 현재는 약 2.2MB입니다. 배포 과정에서 VMP 서명 단계도 사라졌습니다.",
+      },
+      {
+        title: "단어별 가사 표시가 끊기는 현상",
+        problem:
+          "재생 위치를 100ms마다 React 상태에 기록하면서 가사 화면 전체가 매번 다시 렌더링됐습니다. 시간이 지날수록 단어에 색이 채워지는 동작이 끊겼습니다.",
+        solution:
+          "현재 가사 줄이 바뀔 때만 React가 가사 화면을 다시 렌더링하도록 했습니다. 단어별 진행률과 간주를 나타내는 점은 requestAnimationFrame으로 재생 시간에 맞춰 DOM에 직접 그렸습니다.",
+        result:
+          "가사 화면 전체를 반복해서 렌더링하지 않아도 단어마다 색이 부드럽게 채워집니다.",
+      },
+      {
+        title: "다음 곡 재생 전 대기 시간 줄이기",
+        problem:
+          "곡을 클릭한 뒤에야 재생 정보를 조회했고, Apple 재생 서버에 새로 연결하는 데 2~5초가 걸렸습니다. 약 10초 동안 요청이 없으면 별도 알림 없이 연결이 끊겨 다음 요청에서 ‘Failed to fetch’ 오류가 발생했습니다.",
+        solution:
+          "곡 위에 포인터가 150ms 이상 머물면 MusicKit의 prepareToPlay로 재생 정보를 미리 불러오고 setQueue에서 준비된 항목을 재사용했습니다. 최대 30곡의 정보를 10분간 캐시하고 앱을 사용하는 동안 5초마다 작은 요청을 보내 연결을 유지했습니다.",
+        result:
+          "미리 불러온 곡을 클릭하면 재생 정보를 다시 조회하거나 서버에 새로 연결할 필요 없이 재생을 시작할 수 있게 됐습니다.",
+      },
+      {
+        title: "전체 재생 시 요청 제한 오류",
+        problem:
+          "곡 ID로 대기열을 만들면 MusicKit이 16곡씩 7개 요청을 동시에 보내 메타데이터를 다시 조회했습니다. Apple 서버가 HTTP 429를 반환하면서 재생이 시작되지 않았습니다.",
+        solution:
+          "setQueue({ songs: ids }) 대신 setQueue({ items })로 이미 불러온 곡 정보를 전달했습니다.",
+        result:
+          "메타데이터를 추가로 요청하지 않고 전체 재생을 시작할 수 있게 됐습니다.",
+      },
+      {
+        title: "대기열에서 같은 곡 구분하기",
+        problem:
+          "곡 ID를 React의 key와 이동 기준으로 사용해 같은 곡을 여러 번 추가하면 선택한 항목을 구분할 수 없었습니다.",
+        solution:
+          "곡 ID 대신 대기열의 위치를 기준으로 항목을 렌더링하고 이동하도록 변경했습니다.",
+        result: "같은 곡이 여러 번 있어도 선택한 항목만 옮길 수 있게 됐습니다.",
+      },
+    ],
+  },
+  {
     slug: "fitai",
     featured: true,
-    category: "project",
     title: "FitAI",
     englishTitle: "AI Virtual Fitting & Styling",
     summary:
@@ -47,7 +127,6 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "2048-reverse-engineering",
-    category: "project",
     title: "2048 Reverse Engineering & Binary Patching",
     englishTitle: "Reverse Engineering",
     summary:
@@ -65,7 +144,6 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "soundmotion",
-    category: "project",
     title: "Sound Motion",
     englishTitle: "SoundMotion",
     summary:
@@ -121,8 +199,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "developer-portfolio",
-    category: "project",
-    title: "Protfolio Blog",
+    title: "Portfolio Blog",
     englishTitle: "Developer Portfolio",
     summary:
       "프로필, 기술 스택, 수상 내역과 프로젝트 경험을 한곳에서 소개하는 반응형 포트폴리오 웹사이트입니다.",
@@ -135,63 +212,6 @@ export const projects: readonly Project[] = [
     imageAlt: "포트폴리오 웹사이트의 다크 모드 홈 화면",
     imageAspectRatio: 2842 / 1712,
     contributions: [],
-    troubleshooting: [],
-  },
-  {
-    slug: "ctf-writeup-manager",
-    category: "subproject",
-    title: "CTF Writeup Manager",
-    englishTitle: "CTF Writeup Manager",
-    summary:
-      "CTF 문제 풀이를 분야별로 기록하고 관리하는 Flask 기반 웹앱입니다.",
-    description:
-      "CTF 문제의 이름과 분야, 풀이 과정을 한곳에 기록하고 관리하는 웹 애플리케이션입니다. 문제 풀이를 추가·조회·수정·삭제할 수 있으며, 최신 기록 목록에서 원하는 문제를 선택해 상세 내용을 확인할 수 있습니다.",
-    year: "2026",
-    status: "구현 완료",
-    technologies: ["Python", "Flask", "Tailwind CSS"],
-    image: "/projects/ctf-writeup-manager.png",
-    imageAlt: "CTF Writeup Manager의 Reversing 문제 풀이 상세 화면",
-    contributions: [
-      "Flask 라우트와 SQLite를 사용해 풀이 기록의 추가·조회·수정·삭제 기능을 구현했습니다.",
-      "Reversing, Pwn, Web, Crypto, Forensics 분야로 기록을 분류하고 최신 기록부터 목록에 표시했습니다.",
-      "문제 목록에서 항목을 선택하면 풀이 상세 화면을 볼 수 있도록 구성했습니다.",
-      "기록이 없을 때 안내 화면을 표시하고, 존재하지 않는 기록 요청은 404로 처리했습니다.",
-      "조회와 데이터 변경에 SQL 매개변수 바인딩을 적용하고, Tailwind CSS로 반응형 화면을 구성했습니다.",
-    ],
-    learnings: [
-      "Flask 라우트와 SQLite를 연결해 데이터의 추가·조회·수정·삭제가 처리되는 흐름을 익혔습니다.",
-      "SQL 매개변수 바인딩을 적용하며 사용자 입력과 SQL 쿼리를 분리해 안전하게 처리하는 방법을 배웠습니다.",
-      "기록 목록과 상세 화면을 구성하며, 빈 목록과 잘못된 요청에 대한 사용자 안내도 함께 설계했습니다.",
-    ],
-    troubleshooting: [],
-  },
-  {
-    slug: "simplechat",
-    category: "subproject",
-    title: "Simple Chat",
-    englishTitle: "SimpleChat",
-    summary:
-      "Java Socket과 Thread로 구현한 콘솔 기반 실시간 1:1 채팅 프로그램입니다.",
-    description:
-      "Java의 Socket과 ServerSocket을 활용한 콘솔 기반 1:1 채팅 프로그램입니다. ChatServer가 5001번 포트에서 클라이언트 접속을 기다리고, 연결 후에는 서버와 클라이언트가 TCP 소켓의 입출력 스트림으로 메시지를 주고받습니다. 수신 작업을 별도 스레드에서 실행해 메시지를 받으면서도 직접 입력하고 전송할 수 있도록 구현했습니다.",
-    year: "2026",
-    status: "구현 완료",
-    technologies: ["Java"],
-    image: "/projects/simplechat.png",
-    imageAlt:
-      "SimpleChat 서버와 클라이언트 콘솔에서 test와 test2 메시지를 주고받는 실행 화면",
-    imageAspectRatio: 2916 / 530,
-    contributions: [
-      "ServerSocket으로 5001번 포트에 채팅 서버를 열고 클라이언트 접속을 기다리도록 구현했습니다.",
-      "Socket으로 서버와 클라이언트를 연결하고 입출력 스트림을 사용한 양방향 통신을 구현했습니다.",
-      "BufferedReader로 상대방의 메시지를 수신하고 PrintWriter로 콘솔에서 입력한 메시지를 전송했습니다.",
-      "메시지 수신 작업을 별도의 Thread로 분리해 수신과 사용자 입력을 동시에 처리했습니다.",
-    ],
-    learnings: [
-      "서버의 접속 대기부터 클라이언트 연결까지 TCP 소켓 통신의 기본 흐름을 이해했습니다.",
-      "입출력 스트림을 통해 서버와 클라이언트 사이에 메시지가 전달되는 방식을 학습했습니다.",
-      "스레드를 활용해 메시지 수신과 사용자 입력을 동시에 처리하는 방식을 경험했습니다.",
-    ],
     troubleshooting: [],
   },
 ];

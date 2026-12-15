@@ -6,6 +6,12 @@ export type Technology = {
 };
 
 const technologyCatalog: Record<string, Technology> = {
+  tauri: { name: "Tauri", icon: "/icons/tauri.svg" },
+  applemusic: {
+    name: "Apple Music",
+    icon: "/icons/applemusic.svg",
+    iconClassName: "dark:invert",
+  },
   assembly: { name: "Assembly", text: "ASM" },
   c: { name: "C", icon: "/icons/c.svg" },
   "next.js": { name: "Next.js", icon: "/icons/nextjs.svg" },
@@ -21,34 +27,10 @@ const technologyCatalog: Record<string, Technology> = {
   },
   tailwindcss: { name: "Tailwind CSS", icon: "/icons/tailwindcss.svg" },
   linux: { name: "Linux", icon: "/icons/linux-original.svg" },
-  postgresql: { name: "PostgreSQL", icon: "/icons/postgresql-plain.svg" },
-  docker: { name: "Docker", icon: "/icons/docker-plain.svg" },
-  fedora: { name: "Fedora", icon: "/icons/fedora-plain.svg" },
-  kalilinux: { name: "Kali Linux", icon: "/icons/kalilinux-original.svg" },
-  sveltekit: { name: "SvelteKit", icon: "/icons/svelte.svg" },
-  svelte: { name: "Svelte", icon: "/icons/svelte.svg" },
   rust: { name: "Rust", icon: "/icons/rust.svg", iconClassName: "dark:invert" },
-  vercel: {
-    name: "Vercel",
-    icon: "/icons/vercel.svg",
-    iconClassName: "dark:invert",
-  },
   cloudflare: { name: "Cloudflare", icon: "/icons/cloudflare.svg" },
-  python: { name: "Python", icon: "/icons/python-original.svg" },
-  flask: {
-    name: "Flask",
-    icon: "/icons/flask-original.svg",
-    iconClassName: "dark:invert",
-  },
   supabase: { name: "Supabase", icon: "/icons/supabase.svg" },
-  sqlite: { name: "SQLite", icon: "/icons/sqlite.svg" },
-  java: { name: "Java", icon: "/icons/java.svg" },
   javascript: { name: "JavaScript", icon: "/icons/javascript.svg" },
-  gradle: {
-    name: "Gradle",
-    icon: "/icons/gradle.svg",
-    iconClassName: "dark:brightness-0 dark:invert",
-  },
   github: {
     name: "GitHub",
     icon: "/icons/github.svg",

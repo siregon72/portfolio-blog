@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 type ProjectVisualProps = {
   image: string | null;
   alt: string;
+  unoptimized?: boolean;
   aspectRatio?: number;
   className?: string;
 };
@@ -12,6 +13,7 @@ type ProjectVisualProps = {
 export function ProjectVisual({
   image,
   alt,
+  unoptimized,
   aspectRatio,
   className,
 }: ProjectVisualProps) {
@@ -27,6 +29,7 @@ export function ProjectVisual({
         <Image
           src={image}
           alt={alt}
+          unoptimized={unoptimized}
           fill
           sizes="(min-width: 1280px) 1200px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)"
           className="object-cover"

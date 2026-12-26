@@ -4,8 +4,6 @@ export type Skill = {
     file: string;
     color: string;
     size?: string;
-    // The logo already spells the name, so the text is only for screen readers.
-    wordmark?: boolean;
   };
 };
 
@@ -72,8 +70,7 @@ export const skillGroups: {
         logo: {
           file: "vmware",
           color: "bg-current",
-          size: "h-3 w-18",
-          wordmark: true,
+          size: "h-4 w-5",
         },
       },
       {
@@ -85,7 +82,7 @@ export const skillGroups: {
         logo: {
           file: "cisco",
           color: "bg-current",
-          size: "h-4.5 w-8.5",
+          size: "h-4 w-5",
         },
       },
       { name: "Git", logo: { file: "git", color: "bg-[#f05032]" } },

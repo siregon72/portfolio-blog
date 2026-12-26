@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { ExternalLink } from "@/components/ExternalLink";
 import { getMessages, type Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 export default function ProfileSection({ locale }: { locale: Locale }) {
   const t = getMessages(locale);
@@ -27,7 +28,9 @@ export default function ProfileSection({ locale }: { locale: Locale }) {
               <>
                 안녕하세요,
                 <br />
-                <JobTitle>네트워크 보안 엔지니어&nbsp;</JobTitle>
+                <JobTitle className="inline-block">
+                  네트워크 보안 엔지니어&nbsp;
+                </JobTitle>
                 최시훈입니다.
               </>
             ) : (
@@ -75,9 +78,20 @@ export default function ProfileSection({ locale }: { locale: Locale }) {
   );
 }
 
-function JobTitle({ children }: { children: ReactNode }) {
+function JobTitle({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <span className="inline-block bg-linear-to-r from-zinc-950 to-zinc-950/20 bg-clip-text text-transparent dark:from-white dark:to-white/20">
+    <span
+      className={cn(
+        "bg-linear-to-r from-zinc-950 to-zinc-950/20 bg-clip-text text-transparent dark:from-white dark:to-white/20",
+        className,
+      )}
+    >
       {children}
     </span>
   );

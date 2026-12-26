@@ -1,5 +1,6 @@
 import { awardCategories, awards } from "@/lib/data/awards";
 import { getMessages, type Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 export function Awards({ locale }: { locale: Locale }) {
   const t = getMessages(locale);
@@ -19,7 +20,7 @@ export function Awards({ locale }: { locale: Locale }) {
               {label[locale]}
             </h3>
             <ul
-              className="mt-4 max-h-80 space-y-2 overflow-y-auto"
+              className="mt-4 space-y-2 md:max-h-80 md:overflow-y-auto"
               aria-label={`${label[locale]} ${t.awardList}`}
             >
               {awards
@@ -29,7 +30,14 @@ export function Awards({ locale }: { locale: Locale }) {
                     key={award.event.ko}
                     className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-zinc-100 pt-3 dark:border-zinc-800"
                   >
-                    <div className="flex min-w-0 flex-[1_1_min-content] gap-3">
+                    <div
+                      className={cn(
+                        "flex min-w-0 gap-3",
+                        locale === "ko"
+                          ? "flex-[1_1_min-content]"
+                          : "flex-[1_1_12rem]",
+                      )}
+                    >
                       <span className="shrink-0 text-sm font-medium text-zinc-500 dark:text-zinc-400">
                         {award.year}
                       </span>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { switchLocalePath, type Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 export function LanguageLink({ locale }: { locale: Locale }) {
   const pathname = usePathname();
@@ -14,7 +15,7 @@ export function LanguageLink({ locale }: { locale: Locale }) {
       href={switchLocalePath(pathname)}
       lang={target}
       hrefLang={target}
-      className={buttonVariants({ variant: "outline" })}
+      className={cn(buttonVariants({ variant: "outline" }))}
     >
       {target === "en" ? "English" : "한국어"}
     </Link>

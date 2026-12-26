@@ -24,24 +24,13 @@ export default function ProfileSection({ locale }: { locale: Locale }) {
         <p className="mt-6 max-w-2xl text-lg leading-8 text-balance break-keep text-zinc-600 dark:text-zinc-400">
           {t.intro}
         </p>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <Link
-            href={localePath(locale, "/projects")}
-            className={cn(buttonVariants(), "h-11 gap-2 rounded-xl px-5")}
-          >
-            {t.viewProjects}
-            <ArrowRight aria-hidden="true" />
-          </Link>
-          <Link
-            href={localePath(locale, "/contact")}
-            className={cn(
-              buttonVariants({ variant: "outline" }),
-              "h-11 rounded-xl px-5",
-            )}
-          >
-            {t.getInTouch}
-          </Link>
-        </div>
+        <Link
+          href={localePath(locale, "/projects")}
+          className={cn(buttonVariants(), "mt-9 h-11 gap-2 rounded-xl px-5")}
+        >
+          {t.viewProjects}
+          <ArrowRight aria-hidden="true" />
+        </Link>
       </div>
 
       <div className="flex items-center gap-4 rounded-3xl sm:gap-5 border border-zinc-200 p-4 lg:w-76 lg:flex-col lg:items-stretch lg:gap-4 dark:border-zinc-800">

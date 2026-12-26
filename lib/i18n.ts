@@ -20,8 +20,6 @@ const ko = {
   blogIntro: "네트워크와 보안을 공부하며 쓴 글입니다.",
   noPosts: "아직 올린 글이 없습니다.",
   contactDescription: "최시훈에게 연락하는 방법입니다.",
-  contactTitle: "편하게 연락해 주세요.",
-  contactInvite: "프로젝트나 네트워크 보안 이야기라면 언제든 좋습니다.",
   contactIntro: "궁금한 점이 있으면 편하게 연락해 주세요.",
   notFound: "페이지를 찾을 수 없습니다.",
   mainMenu: "주 메뉴",
@@ -36,7 +34,6 @@ const ko = {
   intro:
     "네트워크 보안 엔지니어를 목표로 리눅스와 네트워크 보안을 공부하고 있습니다. 웹 서비스도 만들고 있습니다.",
   viewProjects: "프로젝트 보기",
-  getInTouch: "연락하기",
   skills: "기술",
   skillsIntro: "실습과 프로젝트에서 써 본 기술입니다.",
   awards: "수상",
@@ -68,9 +65,6 @@ const en: Messages = {
   blogIntro: "Notes from studying networking and security.",
   noPosts: "No posts yet.",
   contactDescription: "How to get in touch with Sihoon Choi.",
-  contactTitle: "Let's talk",
-  contactInvite:
-    "I'm always happy to talk about my projects or network security.",
   contactIntro: "If you have a question, feel free to get in touch.",
   notFound: "This page could not be found.",
   mainMenu: "Main menu",
@@ -84,7 +78,6 @@ const en: Messages = {
   intro:
     "I'm studying Linux and network security to become a network security engineer. I also build web services.",
   viewProjects: "View projects",
-  getInTouch: "Get in touch",
   skills: "Skills",
   skillsIntro: "What I have used in labs and projects.",
   awards: "Awards",

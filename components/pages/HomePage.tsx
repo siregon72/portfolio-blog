@@ -1,5 +1,4 @@
 import { Awards } from "@/components/Awards";
-import { ContactBanner } from "@/components/ContactBanner";
 import { DevIcon } from "@/components/DevIcon";
 import { FeaturedProjects } from "@/components/FeaturedProjects";
 import ProfileSection from "@/components/ProfileSection";
@@ -12,7 +11,6 @@ export function HomePage({ locale }: { locale: Locale }) {
       <DevIcon locale={locale} />
       <FeaturedProjects locale={locale} />
       <Awards locale={locale} />
-      <ContactBanner locale={locale} />
     </main>
   );
 }

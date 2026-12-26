@@ -1,15 +1,16 @@
 export type Locale = "ko" | "en";
 
+// English is the default language and has no prefix.
 export function localePath(locale: Locale, path: string): string {
-  if (locale === "ko") return path;
-  return path === "/" ? "/en" : `/en${path}`;
+  if (locale === "en") return path;
+  return path === "/" ? "/ko" : `/ko${path}`;
 }
 
 // Maps a pathname to the same page in the other language.
 export function switchLocalePath(pathname: string): string {
-  if (pathname === "/en") return "/";
-  if (pathname.startsWith("/en/")) return pathname.slice("/en".length);
-  return localePath("en", pathname);
+  if (pathname === "/ko") return "/";
+  if (pathname.startsWith("/ko/")) return pathname.slice("/ko".length);
+  return localePath("ko", pathname);
 }
 
 const ko = {

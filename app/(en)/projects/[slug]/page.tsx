@@ -11,7 +11,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug, "ko");
+  const project = getProject(slug, "en");
 
   if (!project) {
     notFound();
@@ -27,11 +27,11 @@ export default async function ProjectPage({
   params,
 }: PageProps<"/projects/[slug]">) {
   const { slug } = await params;
-  const project = getProject(slug, "ko");
+  const project = getProject(slug, "en");
 
   if (!project) {
     notFound();
   }
 
-  return <ProjectDetailPage project={project} locale="ko" />;
+  return <ProjectDetailPage project={project} locale="en" />;
 }

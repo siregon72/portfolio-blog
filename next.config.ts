@@ -29,6 +29,13 @@ const nextConfig: NextConfig = {
       { pathname: "/icons/**", search: "" },
     ],
   },
+  // English pages used to live under /en.
+  redirects() {
+    return [
+      { source: "/en", destination: "/", permanent: false },
+      { source: "/en/:path*", destination: "/:path*", permanent: false },
+    ];
+  },
   headers() {
     return [
       {

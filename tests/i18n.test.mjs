@@ -19,10 +19,12 @@ const { getProjects } = await import("../lib/projects.ts");
 const { awards } = await import("../lib/data/awards.ts");
 
 test("switching the language keeps the same page and is reversible", () => {
-  for (const path of ["/", "/projects", "/projects/fitai", "/environment"]) {
-    const english = localePath("en", path);
-    assert.equal(switchLocalePath(path), english);
-    assert.equal(switchLocalePath(english), path);
+  for (const path of ["/", "/projects", "/projects/fitai", "/korea"]) {
+    const korean = localePath("ko", path);
+    assert.notEqual(korean, path);
+    assert.equal(localePath("en", path), path);
+    assert.equal(switchLocalePath(path), korean);
+    assert.equal(switchLocalePath(korean), path);
   }
 });
 

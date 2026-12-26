@@ -26,17 +26,17 @@ export function Awards() {
                 .map((award) => (
                   <li
                     key={award.event}
-                    className="flex items-center justify-between gap-3 border-t border-zinc-100 pt-3 dark:border-zinc-800"
+                    className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-zinc-100 pt-3 dark:border-zinc-800"
                   >
-                    <div className="flex min-w-0 gap-3">
+                    <div className="flex min-w-0 flex-[1_1_min-content] gap-3">
                       <span className="shrink-0 text-sm font-medium text-zinc-500 dark:text-zinc-400">
                         {award.year}
                       </span>
-                      <p className="min-w-0 break-keep text-sm font-bold text-zinc-700 dark:text-zinc-300">
+                      <p className="min-w-0 wrap-break-word break-keep text-sm font-bold text-zinc-700 dark:text-zinc-300">
                         {award.event}
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-full bg-zinc-100 px-3 py-1 text-sm font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                    <span className="ml-auto shrink-0 rounded-full bg-zinc-100 px-3 py-1 text-sm font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                       {award.award}
                     </span>
                   </li>

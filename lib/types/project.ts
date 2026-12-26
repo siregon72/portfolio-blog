@@ -24,7 +24,7 @@ export type Project = {
   readonly imageAlt: string;
   readonly imageUnoptimized?: boolean;
   readonly imageAspectRatio?: number;
-  readonly caseStudy?: "2048-reverse-engineering";
+  readonly caseStudy?: "2048-reverse-engineering" | "hq-branch-vpn";
   readonly contributions: readonly string[];
   readonly troubleshooting: readonly ProjectTroubleshooting[];
 };

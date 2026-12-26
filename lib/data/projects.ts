@@ -83,6 +83,32 @@ export const projects: readonly Project[] = [
     ],
   },
   {
+    slug: "hq-branch-vpn",
+    featured: true,
+    caseStudy: "hq-branch-vpn",
+    title: "본사–지사 IPsec VPN 구축",
+    englishTitle: "Site-to-Site VPN Lab",
+    year: "2026.12",
+    status: "구축·검증 완료",
+    technologies: [
+      "Linux",
+      "nftables",
+      "IPsec (strongSwan)",
+      "BIND 9",
+      "tcpdump",
+      "VMware",
+    ],
+    image: "/projects/hq-branch-vpn/topology.png",
+    imageAspectRatio: 1920 / 1080,
+    imageAlt: "본사의 R1과 지사의 R3를 IPsec 터널로 연결한 네트워크 구성도",
+    summary:
+      "본사와 지사 네트워크를 IPsec 터널로 연결하고, 방화벽과 DNS까지 맞춰 지사 PC가 본사 서버를 내부 주소로 쓰도록 구축했습니다.",
+    description:
+      "VMware에 Debian 가상 머신 7대로 본사, 지사, 인터넷 구간을 만들고 두 지점을 IPsec 터널로 연결했습니다. 강의 실습 구성을 바탕으로 암호 방식을 AES-256-GCM으로 바꾸고, 터널에서 복호화된 통신을 구분하는 방화벽 규칙을 더했습니다. 인터넷 구간에서 패킷을 캡처해 본사와 지사 사이의 통신이 암호화되는 것도 확인했습니다.",
+    contributions: [],
+    troubleshooting: [],
+  },
+  {
     slug: "fitai",
     featured: true,
     title: "FitAI",

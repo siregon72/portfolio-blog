@@ -10,7 +10,7 @@ export function Footer({ locale }: { locale: Locale }) {
   const t = getMessages(locale);
 
   return (
-    <footer className="mx-auto mt-auto w-full max-w-7xl px-6 sm:px-10">
+    <footer className="mx-auto mt-auto w-full max-w-6xl px-6 sm:px-10">
       <div className="flex flex-col gap-4 border-t py-8 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between dark:text-zinc-400">
         <p>© 2026 {t.name}</p>
         <nav

@@ -19,7 +19,7 @@ export function ProjectVisual({
   locale,
   unoptimized,
   aspectRatio,
-  sizes = "(min-width: 1280px) 1200px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)",
+  sizes = "(min-width: 1152px) 1072px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)",
   className,
 }: ProjectVisualProps) {
   return (

@@ -22,7 +22,7 @@ export function ProjectCard({
           alt=""
           locale={locale}
           unoptimized={project.imageUnoptimized}
-          sizes="(min-width: 1280px) 590px, (min-width: 768px) 50vw, calc(100vw - 48px)"
+          sizes="(min-width: 1152px) 524px, (min-width: 768px) 50vw, calc(100vw - 48px)"
           className="border-0 border-b"
         />
         <div className="flex flex-1 flex-col p-6">

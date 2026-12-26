@@ -10,7 +10,7 @@ export function Awards({ locale }: { locale: Locale }) {
   return (
     <section>
       <SectionHeading title={t.awards} description={t.awardsIntro} />
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2">
         {awards.map(({ event, award, year, category }) => (
           <li
             key={event.ko}

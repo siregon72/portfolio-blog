@@ -10,7 +10,6 @@ import { IconBox } from "@/components/IconBox";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getMessages, type Locale } from "@/lib/i18n";
 import { skillGroups, type Skill } from "@/lib/data/skills";
-import { cn } from "@/lib/utils";
 
 const groupIcons: Record<string, LucideIcon> = {
   "network-skills": ShieldCheck,
@@ -20,29 +19,17 @@ const groupIcons: Record<string, LucideIcon> = {
   "tool-skills": Box,
 };
 
-// Row 1: 5 + 4 + 3, row 2: 5 + 7, so the first gutter lines up.
-const cardSpans = [
-  "xl:col-span-5",
-  "xl:col-span-4",
-  "xl:col-span-3",
-  "xl:col-span-5",
-  "sm:col-span-2 xl:col-span-7",
-];
-
 export function DevIcon({ locale }: { locale: Locale }) {
   const t = getMessages(locale);
 
   return (
     <section>
       <SectionHeading title={t.skills} description={t.skillsIntro} />
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-12">
-        {skillGroups.map((group, index) => (
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        {skillGroups.map((group) => (
           <div
             key={group.id}
-            className={cn(
-              "rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800",
-              cardSpans[index],
-            )}
+            className="rounded-2xl border border-zinc-200 p-5 sm:last:odd:col-span-2 dark:border-zinc-800"
           >
             <div className="flex items-center gap-3">
               <IconBox icon={groupIcons[group.id]} />

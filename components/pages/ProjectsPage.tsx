@@ -7,7 +7,7 @@ export function ProjectsPage({ locale }: { locale: Locale }) {
   const t = getMessages(locale);
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-6 pb-15 pt-28 sm:px-10 sm:pb-28 sm:pt-40">
+    <main className="mx-auto w-full max-w-6xl px-6 pb-15 pt-28 sm:px-10 sm:pb-28 sm:pt-40">
       <PageHeading title="Projects" description={t.projectsIntro} />
       <ul
         className="mt-12 grid gap-6 md:grid-cols-2"

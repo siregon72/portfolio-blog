@@ -15,7 +15,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
   const t = getMessages(locale);
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-6 pb-15 pt-28 sm:px-10 sm:pb-28 sm:pt-40">
+    <main className="mx-auto w-full max-w-6xl px-6 pb-15 pt-28 sm:px-10 sm:pb-28 sm:pt-40">
       <PageHeading title="Contact" description={t.contactIntro} />
       <ul className="mt-12 grid gap-4 sm:grid-cols-2">
         <li>

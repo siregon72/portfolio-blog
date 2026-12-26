@@ -43,12 +43,12 @@ test("unknown and prototype-like slugs never resolve to a project", () => {
 test("projects appear in portfolio order with featured projects first", () => {
   assert.deepEqual(
     projects.map(({ slug }) => slug),
-    ["sonnely", "hq-branch-vpn", "fitai", "2048-reverse-engineering"],
+    ["hq-branch-vpn", "sonnely", "fitai", "2048-reverse-engineering"],
   );
   assert.deepEqual(
     projects
       .filter((project) => project.featured)
       .map((project) => project.slug),
-    ["sonnely", "hq-branch-vpn", "fitai"],
+    ["hq-branch-vpn", "sonnely", "fitai"],
   );
 });

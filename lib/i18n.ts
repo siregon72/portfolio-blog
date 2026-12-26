@@ -16,6 +16,10 @@ export function switchLocalePath(pathname: string): string {
 const ko = {
   siteDescription: "개발자 포트폴리오",
   projectsDescription: "최시훈의 프로젝트와 문제 해결 과정을 소개합니다.",
+  blogDescription: "최시훈이 네트워크와 보안을 공부하며 쓴 글입니다.",
+  noPosts: "아직 올린 글이 없습니다.",
+  contactDescription: "최시훈에게 연락하는 방법입니다.",
+  contactIntro: "궁금한 점이 있으면 편하게 연락해 주세요.",
   notFound: "페이지를 찾을 수 없습니다.",
   mainMenu: "주 메뉴",
   toggleTheme: "다크모드 전환",
@@ -49,6 +53,10 @@ const en: Messages = {
   siteDescription: "Developer portfolio",
   projectsDescription:
     "Projects by Sihoon Choi, with the problems solved along the way.",
+  blogDescription: "Notes by Sihoon Choi on networking and security.",
+  noPosts: "No posts yet.",
+  contactDescription: "How to get in touch with Sihoon Choi.",
+  contactIntro: "If you have a question, feel free to get in touch.",
   notFound: "This page could not be found.",
   mainMenu: "Main menu",
   toggleTheme: "Toggle dark mode",

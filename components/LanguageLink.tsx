@@ -15,9 +15,13 @@ export function LanguageLink({ locale }: { locale: Locale }) {
       href={switchLocalePath(pathname)}
       lang={target}
       hrefLang={target}
+      aria-label={target === "en" ? "English" : "한국어"}
       className={cn(buttonVariants({ variant: "outline" }))}
     >
-      {target === "en" ? "English" : "한국어"}
+      <span className="sm:hidden">{target.toUpperCase()}</span>
+      <span className="hidden sm:inline">
+        {target === "en" ? "English" : "한국어"}
+      </span>
     </Link>
   );
 }

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { skillGroups, type Skill } from "@/lib/data/skills";
-import { cn } from "@/lib/utils";
 
 export function DevIcon() {
   return (
@@ -38,10 +37,7 @@ function SkillBadge({ skill }: { skill: Skill }) {
   return (
     <span
       style={{ backgroundColor: skill.color }}
-      className={cn(
-        "inline-flex h-9 items-center gap-2.5 px-3.5 text-xs font-bold tracking-[0.12em] uppercase ring-1 ring-white/10 ring-inset",
-        skill.darkText ? "text-zinc-950" : "text-white",
-      )}
+      className="inline-flex h-9 items-center gap-2.5 px-3.5 text-xs font-bold tracking-[0.12em] text-white uppercase ring-1 ring-white/10 ring-inset"
     >
       {skill.icon && (
         <Image
@@ -49,7 +45,7 @@ function SkillBadge({ skill }: { skill: Skill }) {
           alt=""
           width={16}
           height={16}
-          className={cn("size-4", !skill.darkText && "invert")}
+          className="size-4 invert"
         />
       )}
       {skill.name}

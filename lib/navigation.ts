@@ -5,6 +5,8 @@ export const navigationItems = [
   { label: "Contact", path: "/contact" },
 ] as const;
 
+export const email = "siregon72@gmail.com";
+
 export const profileLinks = [
   {
     label: "GitHub",

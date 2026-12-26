@@ -27,11 +27,11 @@ export const skillGroups: {
     id: "linux-skills",
     label: "Linux",
     skills: [
-      { name: "Ubuntu", logo: { file: "ubuntu", color: "bg-[#e95420]" } },
       {
         name: "Debian",
         logo: { file: "debian", color: "bg-[#a81d33] dark:bg-[#e0405f]" },
       },
+      { name: "Ubuntu", logo: { file: "ubuntu", color: "bg-[#e95420]" } },
       {
         name: "CachyOS",
         logo: { file: "cachyos", color: "bg-[#008066] dark:bg-[#2dd4bf]" },

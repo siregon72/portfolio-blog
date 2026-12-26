@@ -50,7 +50,7 @@ test("development permits the debugger and hot reload connections", () => {
 test("image optimization only accepts known local asset directories without queries", () => {
   const { localPatterns, remotePatterns = [] } = productionConfig.images;
   for (const path of [
-    "/profile/devprofile.jpeg",
+    "/profile/profile.jpg",
     "/projects/2048-reverse-engineering/patched-game.png",
     "/icons/react.svg",
   ]) {
@@ -60,7 +60,7 @@ test("image optimization only accepts known local asset directories without quer
     "/favicon.ico",
     "/private/image.png",
     "/projects/../private/image.png",
-    "/profile/devprofile.jpeg?extra=1",
+    "/profile/profile.jpg?extra=1",
   ]) {
     assert.equal(hasLocalMatch(localPatterns, path), false, path);
   }

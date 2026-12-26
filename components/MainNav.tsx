@@ -3,21 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getMessages, localePath, type Locale } from "@/lib/i18n";
+import { navigationItems } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
-
-const items = [
-  { label: "Home", path: "/" },
-  { label: "Projects", path: "/projects" },
-  { label: "Blog", path: "/blog" },
-  { label: "Contact", path: "/contact" },
-];
 
 export function MainNav({ locale }: { locale: Locale }) {
   const pathname = usePathname();
 
   return (
     <nav aria-label={getMessages(locale).mainMenu} className="flex sm:gap-1">
-      {items.map(({ label, path }) => {
+      {navigationItems.map(({ label, path }) => {
         const href = localePath(locale, path);
         const isCurrent =
           pathname === href ||

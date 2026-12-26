@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "@/app/globals.css";
+import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { getMessages, type Locale } from "@/lib/i18n";
@@ -59,6 +60,7 @@ export function RootDocument({
         <ThemeProvider>
           <Header locale={locale} />
           {children}
+          <Footer locale={locale} />
         </ThemeProvider>
       </body>
     </html>

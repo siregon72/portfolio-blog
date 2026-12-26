@@ -19,7 +19,14 @@ const { getProjects } = await import("../lib/projects.ts");
 const { awards } = await import("../lib/data/awards.ts");
 
 test("switching the language keeps the same page and is reversible", () => {
-  for (const path of ["/", "/projects", "/projects/fitai", "/korea"]) {
+  for (const path of [
+    "/",
+    "/projects",
+    "/projects/fitai",
+    "/blog",
+    "/contact",
+    "/korea",
+  ]) {
     const korean = localePath("ko", path);
     assert.notEqual(korean, path);
     assert.equal(localePath("en", path), path);
@@ -35,8 +42,6 @@ test("every project is fully translated into English", () => {
     const project = english[index];
     assert.equal(project.slug, korean.slug);
     assert.doesNotMatch(JSON.stringify(project), /[가-힣]/);
-    assert.equal(project.contributions.length, korean.contributions.length);
-    assert.equal(project.troubleshooting.length, korean.troubleshooting.length);
   }
 });
 

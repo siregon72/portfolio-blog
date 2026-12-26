@@ -287,9 +287,9 @@ export function HqBranchVpnDetails({ locale }: { locale: Locale }) {
           <p className={paragraphStyle}>{t.addressNote}</p>
           <ProjectScreenshot
             locale={locale}
-            src={`${imagePath}/${locale === "en" ? "topology-en.png" : "topology.png"}`}
-            width={1920}
-            height={1080}
+            src={`${imagePath}/ipsec-topology.png`}
+            width={1672}
+            height={941}
             alt={t.topologyAlt}
             caption={t.topologyCaption}
             fullWidth
@@ -362,15 +362,17 @@ export function HqBranchVpnDetails({ locale }: { locale: Locale }) {
       </AnalysisSection>
 
       <AnalysisSection id="firewall" number="03" title={t.firewallTitle}>
-        <div className="min-w-0 space-y-5">
+        <div className="max-w-3xl min-w-0 space-y-5 lg:col-span-2">
           <p className={paragraphStyle}>{t.firewallIntro}</p>
           <p className={paragraphStyle}>{t.ipsecCheck}</p>
         </div>
-        <CodeBlock label="R1 · /etc/nftables.conf (FORWARD)">
-          {
-            'chain FORWARD {\n    type filter hook forward priority filter; policy drop;\n    ct state established,related accept\n    meta ipsec exists ip saddr 172.16.10.0/24 ip daddr 192.168.10.0/24 accept\n    iifname "ens34" oifname "ens33" accept\n    iifname "ens33" oifname "ens34" tcp dport { 80, 443 } accept\n    iifname "ens33" oifname "ens34" udp dport 53 accept\n}'
-          }
-        </CodeBlock>
+        <div className="min-w-0 lg:col-span-2">
+          <CodeBlock label="R1 · /etc/nftables.conf (FORWARD)">
+            {
+              'chain FORWARD {\n    type filter hook forward priority filter; policy drop;\n    ct state established,related accept\n    meta ipsec exists ip saddr 172.16.10.0/24 ip daddr 192.168.10.0/24 accept\n    iifname "ens34" oifname "ens33" accept\n    iifname "ens33" oifname "ens34" tcp dport { 80, 443 } accept\n    iifname "ens33" oifname "ens34" udp dport 53 accept\n}'
+            }
+          </CodeBlock>
+        </div>
       </AnalysisSection>
 
       <AnalysisSection id="branch-dns" number="04" title={t.dnsTitle}>

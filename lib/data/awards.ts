@@ -3,8 +3,8 @@ import type { Locale } from "@/lib/i18n";
 type Localized = Readonly<Record<Locale, string>>;
 
 export const awardCategories = [
-  { id: "external", label: { ko: "교외 대회", en: "External competitions" } },
-  { id: "school", label: { ko: "교내 대회", en: "School competitions" } },
+  { id: "external", label: { ko: "교외 대회", en: "External competition" } },
+  { id: "school", label: { ko: "교내 대회", en: "School competition" } },
 ] as const;
 
 export const awards: readonly {

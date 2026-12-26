@@ -47,8 +47,8 @@ export function ProjectScreenshot({
             fill={fullWidth}
             sizes={
               fullWidth
-                ? "(min-width: 1280px) 1200px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)"
-                : "(min-width: 1024px) 680px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)"
+                ? "(min-width: 1152px) 1072px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)"
+                : "(min-width: 1024px) 600px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)"
             }
             className={
               fullWidth

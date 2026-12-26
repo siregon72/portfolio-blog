@@ -1,22 +1,46 @@
+import {
+  Binary,
+  Box,
+  Globe,
+  ShieldCheck,
+  Terminal,
+  type LucideIcon,
+} from "lucide-react";
+import { IconBox } from "@/components/IconBox";
+import { SectionHeading } from "@/components/SectionHeading";
 import { getMessages, type Locale } from "@/lib/i18n";
 import { skillGroups, type Skill } from "@/lib/data/skills";
 
+const groupIcons: Record<string, LucideIcon> = {
+  "network-skills": ShieldCheck,
+  "linux-skills": Terminal,
+  "reversing-skills": Binary,
+  "web-skills": Globe,
+  "tool-skills": Box,
+};
+
 export function DevIcon({ locale }: { locale: Locale }) {
+  const t = getMessages(locale);
+
   return (
-    <section className="border-b border-zinc-200 pb-8 dark:border-zinc-800">
-      <h2 className="font-medium tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
-        {getMessages(locale).skills}
-      </h2>
-      <div className="mt-6 space-y-5 sm:space-y-4">
+    <section>
+      <SectionHeading title={t.skills} description={t.skillsIntro} />
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {skillGroups.map((group) => (
-          <div key={group.id} className="grid gap-2 sm:grid-cols-[12rem_1fr]">
-            <h3
-              id={group.id}
-              className="text-sm text-zinc-500 sm:pt-1.5 dark:text-zinc-400"
+          <div
+            key={group.id}
+            className="rounded-2xl border border-zinc-200 p-5 sm:last:odd:col-span-2 dark:border-zinc-800"
+          >
+            <div className="flex items-center gap-3">
+              <IconBox icon={groupIcons[group.id]} />
+              <h3 id={group.id} className="min-w-0 font-semibold">
+                {group.label}
+              </h3>
+            </div>
+            <ul
+              className="mt-5 flex flex-wrap gap-2"
+              aria-labelledby={group.id}
             >
-              {group.label}
-            </h3>
-            <ul className="flex flex-wrap gap-2" aria-labelledby={group.id}>
               {group.skills.map((skill) => (
                 <li
                   key={skill.name}

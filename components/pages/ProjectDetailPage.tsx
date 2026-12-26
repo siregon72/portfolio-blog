@@ -19,7 +19,7 @@ export function ProjectDetailPage({
   locale: Locale;
 }) {
   return (
-    <main className="mx-auto w-full max-w-7xl px-6 pb-24 pt-28 sm:px-10 sm:pb-32 sm:pt-36">
+    <main className="mx-auto w-full max-w-6xl px-6 pb-24 pt-28 sm:px-10 sm:pb-32 sm:pt-36">
       <Link
         href={localePath(locale, "/projects")}
         className="group inline-flex items-center gap-2 rounded-sm text-sm text-zinc-500 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring dark:text-zinc-400"

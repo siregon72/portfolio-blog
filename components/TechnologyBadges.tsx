@@ -6,12 +6,14 @@ import { cn } from "@/lib/utils";
 type TechnologyBadgesProps = {
   technologies: readonly string[];
   locale: Locale;
+  compact?: boolean;
   className?: string;
 };
 
 export function TechnologyBadges({
   technologies,
   locale,
+  compact = false,
   className,
 }: TechnologyBadgesProps) {
   return (
@@ -25,9 +27,19 @@ export function TechnologyBadges({
         return (
           <li
             key={technology}
-            className="inline-flex min-h-10 items-center gap-2.5 rounded-xl bg-zinc-100 px-3.5 py-1.5 text-sm font-medium text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
+            className={cn(
+              "inline-flex items-center bg-zinc-100 font-medium text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100",
+              compact
+                ? "min-h-7 gap-1.5 rounded-lg px-2.5 text-xs"
+                : "min-h-10 gap-2.5 rounded-xl px-3.5 py-1.5 text-sm",
+            )}
           >
-            <TechnologyIcon technology={badge} />
+            {(!compact || badge.icon) && (
+              <TechnologyIcon
+                technology={badge}
+                size={compact ? 14 : undefined}
+              />
+            )}
             <span>{badge.name}</span>
           </li>
         );

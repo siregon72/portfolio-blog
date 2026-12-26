@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { getMessages, type Locale } from "@/lib/i18n";
 
 export type TroubleshootingCase = {
   readonly title: string;
@@ -10,9 +11,13 @@ export type TroubleshootingCase = {
 
 export function Troubleshooting({
   cases,
+  locale,
 }: {
   cases: readonly TroubleshootingCase[];
+  locale: Locale;
 }) {
+  const t = getMessages(locale);
+
   return (
     <div className="mt-8 space-y-6">
       {cases.map((item, index) => (
@@ -29,19 +34,19 @@ export function Troubleshooting({
             </h3>
           </div>
           <dl className="mt-7 space-y-6 sm:ml-9">
-            <TroubleshootingField label="문제">
+            <TroubleshootingField label={t.problem}>
               {item.problem}
             </TroubleshootingField>
             {item.cause != null && (
-              <TroubleshootingField label="원인">
+              <TroubleshootingField label={t.cause}>
                 {item.cause}
               </TroubleshootingField>
             )}
-            <TroubleshootingField label="해결">
+            <TroubleshootingField label={t.solution}>
               {item.solution}
             </TroubleshootingField>
             {item.result != null && (
-              <TroubleshootingField label="결과">
+              <TroubleshootingField label={t.result}>
                 {item.result}
               </TroubleshootingField>
             )}

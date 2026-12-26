@@ -1,10 +1,11 @@
+import { getMessages, type Locale } from "@/lib/i18n";
 import { skillGroups, type Skill } from "@/lib/data/skills";
 
-export function DevIcon() {
+export function DevIcon({ locale }: { locale: Locale }) {
   return (
     <section className="border-b border-zinc-200 pb-8 dark:border-zinc-800">
       <h2 className="font-medium tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
-        기술
+        {getMessages(locale).skills}
       </h2>
       <div className="mt-6 space-y-5 sm:space-y-4">
         {skillGroups.map((group) => (

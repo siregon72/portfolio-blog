@@ -1,60 +1,34 @@
 import { OpenSourceBadge } from "@/components/OpenSourceBadge";
 import { TechnologyIcon } from "@/components/TechnologyIcon";
 import { getTechnology } from "@/lib/technologies";
-import type { Metadata } from "next";
 import { ExternalLink } from "@/components/ExternalLink";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { ProjectDetails } from "@/components/ProjectDetails";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { TechnologyBadges } from "@/components/TechnologyBadges";
-import { getProject, projects } from "@/lib/projects";
+import { getMessages, localePath, type Locale } from "@/lib/i18n";
+import type { Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
-}
-
-export async function generateMetadata({
-  params,
-}: PageProps<"/projects/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const project = getProject(slug);
-
-  if (!project) {
-    return { title: "프로젝트를 찾을 수 없습니다" };
-  }
-
-  return {
-    title: project.title,
-    description: project.summary,
-  };
-}
-
-export default async function ProjectDetailPage({
-  params,
-}: PageProps<"/projects/[slug]">) {
-  const { slug } = await params;
-  const project = getProject(slug);
-
-  if (!project) {
-    notFound();
-  }
-
+export function ProjectDetailPage({
+  project,
+  locale,
+}: {
+  project: Project;
+  locale: Locale;
+}) {
   return (
     <main className="mx-auto w-full max-w-7xl px-6 pb-24 pt-28 sm:px-10 sm:pb-32 sm:pt-36">
       <Link
-        href="/projects"
+        href={localePath(locale, "/projects")}
         className="group inline-flex items-center gap-2 rounded-sm text-sm text-zinc-500 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring dark:text-zinc-400"
       >
         <ArrowLeft
           aria-hidden="true"
           className="size-4 transition-transform group-hover:-translate-x-1"
         />
-        모든 프로젝트
+        {getMessages(locale).allProjects}
       </Link>
 
       <header className="mt-12 grid gap-8 sm:grid-cols-[1fr_0.45fr] sm:items-end">
@@ -107,11 +81,12 @@ export default async function ProjectDetailPage({
           )}
           <TechnologyBadges
             technologies={project.technologies}
+            locale={locale}
             className="mt-6"
           />
         </div>
         <div className="flex flex-wrap items-center gap-2 sm:justify-self-end">
-          {project.openSource && <OpenSourceBadge />}
+          {project.openSource && <OpenSourceBadge locale={locale} />}
           <span className="w-fit rounded-full border border-zinc-200 px-4 py-2 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
             {project.status}
           </span>
@@ -122,6 +97,7 @@ export default async function ProjectDetailPage({
         <ProjectVisual
           image={project.image}
           alt={project.imageAlt}
+          locale={locale}
           unoptimized={project.imageUnoptimized}
           aspectRatio={project.imageAspectRatio}
           className={cn(
@@ -133,7 +109,7 @@ export default async function ProjectDetailPage({
         />
       )}
 
-      <ProjectDetails project={project} />
+      <ProjectDetails project={project} locale={locale} />
     </main>
   );
 }

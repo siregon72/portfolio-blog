@@ -1,4 +1,5 @@
 import { SonnelyOverview } from "@/components/SonnelyOverview";
+import { getMessages, type Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/projects";
 import { DetailSection } from "@/components/DetailSection";
 import { FitAIOverview } from "@/components/FitAIOverview";
@@ -6,16 +7,23 @@ import { ReverseEngineeringDetails } from "@/components/ReverseEngineeringDetail
 import { HqBranchVpnDetails } from "@/components/HqBranchVpnDetails";
 import { Troubleshooting } from "@/components/Troubleshooting";
 
-export function ProjectDetails({ project }: { project: Project }) {
+export function ProjectDetails({
+  project,
+  locale,
+}: {
+  project: Project;
+  locale: Locale;
+}) {
   if (project.caseStudy === "hq-branch-vpn") {
-    return <HqBranchVpnDetails />;
+    return <HqBranchVpnDetails locale={locale} />;
   }
 
   if (project.caseStudy === "2048-reverse-engineering") {
-    return <ReverseEngineeringDetails />;
+    return <ReverseEngineeringDetails locale={locale} />;
   }
 
   const { contributions, troubleshooting } = project;
+  const t = getMessages(locale);
   const isFitAI = project.slug === "fitai";
 
   if (!isFitAI && !contributions.length && !troubleshooting.length) {
@@ -24,14 +32,14 @@ export function ProjectDetails({ project }: { project: Project }) {
 
   return (
     <div className="mt-20 space-y-24">
-      {project.slug === "sonnely" && <SonnelyOverview />}
-      {isFitAI && <FitAIOverview />}
+      {project.slug === "sonnely" && <SonnelyOverview locale={locale} />}
+      {isFitAI && <FitAIOverview locale={locale} />}
 
       {contributions.length > 0 && (
         <DetailSection
           id="contribution-heading"
           label="What I did"
-          title="주요 기여"
+          title={t.contributions}
         >
           <DetailList items={contributions} />
         </DetailSection>
@@ -41,9 +49,9 @@ export function ProjectDetails({ project }: { project: Project }) {
         <DetailSection
           id="troubleshooting-heading"
           label="Troubleshooting"
-          title="문제 해결 과정"
+          title={t.troubleshooting}
         >
-          <Troubleshooting cases={troubleshooting} />
+          <Troubleshooting cases={troubleshooting} locale={locale} />
         </DetailSection>
       )}
     </div>

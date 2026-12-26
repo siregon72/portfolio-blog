@@ -1,20 +1,23 @@
 import { TechnologyIcon } from "@/components/TechnologyIcon";
+import { getMessages, type Locale } from "@/lib/i18n";
 import { getTechnology } from "@/lib/technologies";
 import { cn } from "@/lib/utils";
 
 type TechnologyBadgesProps = {
   technologies: readonly string[];
+  locale: Locale;
   className?: string;
 };
 
 export function TechnologyBadges({
   technologies,
+  locale,
   className,
 }: TechnologyBadgesProps) {
   return (
     <ul
       className={cn("flex flex-wrap gap-2", className)}
-      aria-label="사용 기술"
+      aria-label={getMessages(locale).technologies}
     >
       {technologies.map((technology) => {
         const badge = getTechnology(technology);

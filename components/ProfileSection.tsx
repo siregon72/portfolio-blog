@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ExternalLink } from "@/components/ExternalLink";
 import { buttonVariants } from "@/components/ui/button";
 import { getMessages, localePath, type Locale } from "@/lib/i18n";
-import { githubUrl } from "@/lib/navigation";
+import { profileLinks } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 export default function ProfileSection({ locale }: { locale: Locale }) {
@@ -67,23 +67,28 @@ export default function ProfileSection({ locale }: { locale: Locale }) {
             />
             <span className="min-w-0">{t.school}</span>
           </p>
-          <ExternalLink
-            href={githubUrl}
-            className="group mt-3 inline-flex min-h-8 items-center gap-1.5 rounded-md text-sm text-zinc-500 transition-colors hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:text-zinc-400 dark:hover:text-zinc-50"
-          >
-            <Image
-              src="/icons/github.svg"
-              alt=""
-              width={20}
-              height={20}
-              className="size-5 dark:invert"
-            />
-            GitHub
-            <ArrowUpRight
-              aria-hidden="true"
-              className="size-3.5 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
-          </ExternalLink>
+          <div className="mt-3 flex flex-wrap gap-x-4">
+            {profileLinks.map(({ label, href, icon }) => (
+              <ExternalLink
+                key={label}
+                href={href}
+                className="group inline-flex min-h-8 items-center gap-1.5 rounded-md text-sm text-zinc-500 transition-colors hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:text-zinc-400 dark:hover:text-zinc-50"
+              >
+                <Image
+                  src={icon}
+                  alt=""
+                  width={20}
+                  height={20}
+                  className="size-5 dark:invert"
+                />
+                {label}
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-3.5 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </ExternalLink>
+            ))}
+          </div>
         </div>
       </div>
     </section>

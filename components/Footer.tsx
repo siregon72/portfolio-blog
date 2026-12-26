@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ExternalLink } from "@/components/ExternalLink";
 import { getMessages, localePath, type Locale } from "@/lib/i18n";
-import { githubUrl, navigationItems } from "@/lib/navigation";
+import { navigationItems, profileLinks } from "@/lib/navigation";
 
 const linkStyle =
   "rounded-sm transition-colors outline-none hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-ring dark:hover:text-zinc-50";
@@ -26,9 +26,11 @@ export function Footer({ locale }: { locale: Locale }) {
               {label}
             </Link>
           ))}
-          <ExternalLink href={githubUrl} className={linkStyle}>
-            GitHub
-          </ExternalLink>
+          {profileLinks.map(({ label, href }) => (
+            <ExternalLink key={label} href={href} className={linkStyle}>
+              {label}
+            </ExternalLink>
+          ))}
         </nav>
       </div>
     </footer>

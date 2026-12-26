@@ -40,8 +40,8 @@ export const projects: readonly Project[] = [
     year: "2026.12",
     status: "구축·검증 완료",
     technologies: ["Linux", "nftables", "IPsec", "BIND 9", "tcpdump", "VMware"],
-    image: "/projects/hq-branch-vpn/topology.png",
-    imageAspectRatio: 1920 / 1080,
+    image: "/projects/hq-branch-vpn/ipsec-topology.png",
+    imageAspectRatio: 1672 / 941,
     imageAlt: "본사의 R1과 지사의 R3를 IPsec 터널로 연결한 네트워크 구성도",
     summary:
       "본사와 지사 네트워크를 IPsec 터널로 연결하고, 방화벽과 DNS까지 맞춰 지사 PC가 본사 서버를 내부 주소로 쓰도록 구축했습니다.",

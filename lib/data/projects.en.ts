@@ -22,7 +22,6 @@ export const projectTranslations: Readonly<Record<string, ProjectTranslation>> =
         "A personal project in which I used seven Debian virtual machines on VMware to create a headquarters, a branch and an internet segment, and connected the two sites with an IPsec tunnel. The tunnel uses AES-256-GCM, and the firewall has a rule that identifies traffic decrypted from the tunnel. I also captured packets on the internet segment to confirm that traffic between the two sites is encrypted.",
       year: "2026.12",
       status: "Built and verified",
-      image: "/projects/hq-branch-vpn/topology-en.png",
       imageAlt:
         "Network diagram with R1 at headquarters and R3 at the branch connected by an IPsec tunnel",
     },

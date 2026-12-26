@@ -287,9 +287,9 @@ export function HqBranchVpnDetails({ locale }: { locale: Locale }) {
           <p className={paragraphStyle}>{t.addressNote}</p>
           <ProjectScreenshot
             locale={locale}
-            src={`${imagePath}/${locale === "en" ? "topology-en.png" : "topology.png"}`}
-            width={1920}
-            height={1080}
+            src={`${imagePath}/ipsec-topology.png`}
+            width={1672}
+            height={941}
             alt={t.topologyAlt}
             caption={t.topologyCaption}
             fullWidth

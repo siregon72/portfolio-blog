@@ -216,21 +216,4 @@ export const projects: readonly Project[] = [
       },
     ],
   },
-  {
-    slug: "developer-portfolio",
-    title: "Portfolio Blog",
-    englishTitle: "Developer Portfolio",
-    summary:
-      "프로필, 기술 스택, 수상 내역과 프로젝트 경험을 한곳에서 소개하는 반응형 포트폴리오 웹사이트입니다.",
-    description:
-      "Next.js App Router와 TypeScript로 만든 개인 포트폴리오 웹사이트입니다. 첫 화면에서 프로필과 기술 스택, 수상 내역을 소개하고, 프로젝트 페이지에서는 프로젝트와 서브 프로젝트를 나누어 보여줍니다. 각 항목은 기여 내용과 문제 해결 과정을 담은 상세 페이지로 이어지며, 모바일 화면과 시스템 테마 설정도 지원합니다.",
-    year: "2026",
-    status: "개발·개선 중",
-    technologies: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4"],
-    image: "/projects/developer-portfolio-home.png",
-    imageAlt: "포트폴리오 웹사이트의 다크 모드 홈 화면",
-    imageAspectRatio: 2842 / 1712,
-    contributions: [],
-    troubleshooting: [],
-  },
 ];

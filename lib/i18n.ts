@@ -22,7 +22,8 @@ const ko = {
   profilePhoto: "프로필 사진",
   schoolLogo: "경북소프트웨어마이스터고등학교 로고",
   school: "경북소프트웨어마이스터고등학교",
-  intro: "리눅스와 네트워크 보안을 공부하고, 웹 서비스도 만들고 있습니다.",
+  intro:
+    "네트워크 보안 엔지니어를 목표로 리눅스와 네트워크 보안을 공부하고 있습니다. 웹 서비스도 만들고 있습니다.",
   skills: "기술",
   awards: "수상",
   awardList: "수상 이력",
@@ -55,7 +56,8 @@ const en: Messages = {
   profilePhoto: "Profile photo",
   schoolLogo: "Gyeongbuk Software Meister High School logo",
   school: "Gyeongbuk Software Meister High School",
-  intro: "I study Linux and network security, and I also build web services.",
+  intro:
+    "I'm studying Linux and network security to become a network security engineer. I also build web services.",
   skills: "Skills",
   awards: "Awards",
   awardList: "awards",

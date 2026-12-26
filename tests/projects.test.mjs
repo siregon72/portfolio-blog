@@ -49,7 +49,6 @@ test("projects appear in portfolio order with featured projects first", () => {
       "fitai",
       "2048-reverse-engineering",
       "soundmotion",
-      "developer-portfolio",
     ],
   );
   assert.deepEqual(

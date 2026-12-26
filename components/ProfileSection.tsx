@@ -40,7 +40,7 @@ export default function ProfileSection({ locale }: { locale: Locale }) {
               </>
             )}
           </h1>
-          <p className="mt-4 max-w-3xl leading-7">{t.intro}</p>
+          <p className="mt-4 max-w-3xl leading-7 break-keep">{t.intro}</p>
           <div className="mt-10">
             <div className="mt-3 flex items-center gap-2">
               <Image

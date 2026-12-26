@@ -176,17 +176,4 @@ export const projectTranslations: Readonly<Record<string, ProjectTranslation>> =
         },
       ],
     },
-    "developer-portfolio": {
-      title: "Portfolio Blog",
-      englishTitle: "Developer Portfolio",
-      summary:
-        "A responsive portfolio website that presents my profile, skills, awards and projects in one place.",
-      description:
-        "A personal portfolio website built with the Next.js App Router and TypeScript. The home page introduces my profile, skills and awards, and the projects page lists my work. Each project leads to a detail page that covers what I did and how I solved problems. The site also supports mobile screens and the system theme setting.",
-      year: "2026",
-      status: "In development",
-      imageAlt: "Home page of the portfolio website in dark mode",
-      contributions: [],
-      troubleshooting: [],
-    },
   };

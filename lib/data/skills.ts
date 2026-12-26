@@ -24,7 +24,11 @@ export const skillGroups: readonly SkillGroup[] = [
   {
     id: "linux-skills",
     label: "Linux",
-    skills: [{ name: "Debian", color: "#a81d33", icon: "debian" }],
+    skills: [
+      { name: "Ubuntu", color: "#c7441a", icon: "ubuntu" },
+      { name: "Debian", color: "#a81d33", icon: "debian" },
+      { name: "Bash", color: "#3b7d1c", icon: "bash" },
+    ],
   },
   {
     id: "reversing-skills",
@@ -49,6 +53,8 @@ export const skillGroups: readonly SkillGroup[] = [
     label: "Virtualization & Tools",
     skills: [
       { name: "VMware", color: "#607078" },
+      { name: "Wireshark", color: "#1a6f99", icon: "wireshark" },
+      { name: "Packet Tracer", color: "#0f7099", icon: "cisco" },
       { name: "Git", color: "#c93f22", icon: "git" },
       { name: "GitHub", color: "#181717", icon: "github" },
       { name: "Notion", color: "#000000", icon: "notion" },

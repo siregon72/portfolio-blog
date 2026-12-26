@@ -12,53 +12,6 @@ export const projectTranslations: Readonly<Record<string, ProjectTranslation>> =
       year: "2026.12.05 – present",
       status: "In development",
       imageAlt: "Sonnely logo on a dark background",
-      troubleshooting: [
-        {
-          title: "Cutting the install size by moving from Electron to Tauri",
-          problem:
-            "The castLabs Electron app shipped its own copy of Chromium, so the installer was large. The VMP signature needed to play full songs had to be redone after every npm install, and its token had to be renewed every month.",
-          solution:
-            "On December 9, 2026, I rebuilt the desktop app with Tauri 2. It loads the web app in WebView2 on Windows and WKWebView on macOS. On Windows, Edge's Widevine plays full songs without a VMP signature.",
-          result:
-            "The Windows installer dropped to about 1.5 MB at the time of the move and is now about 2.2 MB. The VMP signing step is also gone from the release process.",
-        },
-        {
-          title: "Stuttering word-by-word lyrics",
-          problem:
-            "The playback position was written to React state every 100 ms, so the entire lyrics view rendered again each time. The longer a song played, the more the word highlighting stuttered.",
-          solution:
-            "React now renders the lyrics view again only when the current line changes. The progress of each word and the dots shown during instrumental breaks are drawn directly to the DOM with requestAnimationFrame, in step with the playback time.",
-          result:
-            "Each word fills with color smoothly without rendering the whole lyrics view over and over.",
-        },
-        {
-          title: "Reducing the wait before the next song plays",
-          problem:
-            "Playback information was requested only after a song was clicked, and opening a new connection to Apple's playback server took 2 to 5 seconds. After about 10 seconds without a request, the connection was dropped silently and the next request failed with “Failed to fetch”.",
-          solution:
-            "Hovering over a song now fetches its playback information and the start of its audio in advance, and clicking it passes the prepared item straight to setQueue. MusicKit's prepareToPlay can interrupt the transition of the current song, so it is used only for the song that will actually play next. Information for up to 30 songs is cached for 10 minutes, and a small request every 5 seconds keeps the connection open while the app is in use.",
-          result:
-            "Clicking a prepared song starts playback without requesting its information again or opening a new connection.",
-        },
-        {
-          title: "Rate limit errors when playing everything",
-          problem:
-            "When the queue was created from song IDs, MusicKit looked up the metadata again by sending 7 requests of 16 songs each at the same time. Apple's server returned HTTP 429 and playback did not start.",
-          solution:
-            "I passed the song information that was already loaded with setQueue({ items }) instead of calling setQueue({ songs: ids }).",
-          result:
-            "Playing everything now starts without any extra metadata requests.",
-        },
-        {
-          title: "Telling identical songs apart in the queue",
-          problem:
-            "Song IDs were used both as React keys and to decide which item to move, so when the same song was added more than once, the selected item could not be identified.",
-          solution:
-            "I changed the queue to render and move items by their position instead of their song ID.",
-          result:
-            "Only the selected item moves, even when the same song appears several times.",
-        },
-      ],
     },
     "hq-branch-vpn": {
       title: "HQ–Branch IPsec VPN",
@@ -72,7 +25,6 @@ export const projectTranslations: Readonly<Record<string, ProjectTranslation>> =
       image: "/projects/hq-branch-vpn/topology-en.png",
       imageAlt:
         "Network diagram with R1 at headquarters and R3 at the branch connected by an IPsec tunnel",
-      troubleshooting: [],
     },
     fitai: {
       title: "FitAI",
@@ -84,26 +36,6 @@ export const projectTranslations: Readonly<Record<string, ProjectTranslation>> =
       year: "2026",
       status: "In development",
       imageAlt: "FitAI logo with phone mockups of the AI virtual fitting app",
-      troubleshooting: [
-        {
-          title: "Blocking results that return the original photo",
-          problem:
-            "When the AI returned the original photo without putting the clothes on, the result was still treated as a success.",
-          solution:
-            "I compared the Base64 data of the generated image with the uploaded photos of the person, the clothing and the additional clothing. If it matches any input, it is not used as a result, and the image is generated again with a correction instruction.",
-          result:
-            "Images identical to the original are never shown as results and are generated again automatically with a correction instruction.",
-        },
-        {
-          title: "Speeding up the fitting response",
-          problem:
-            "Generating, checking and generating again added up, so responses were slow and sometimes took longer than 120 seconds.",
-          solution:
-            "I replaced the checking model, Gemini 2.5 Flash, with 3.5 Flash-Lite and set thinkingLevel to minimal. The whole process has an 85-second limit, and no new attempt starts when less than 30 seconds remain. Input images are compressed to a maximum width of 1800px at quality 88 before they are sent.",
-          result:
-            "Across 5 measurements on the deployed server, the average response time dropped to 22.2 seconds.",
-        },
-      ],
     },
     "2048-reverse-engineering": {
       title: "2048 Reverse Engineering & Binary Patching",
@@ -116,6 +48,5 @@ export const projectTranslations: Readonly<Record<string, ProjectTranslation>> =
       status: "Analyzed and patched",
       imageAlt:
         "The function list and main function of the 2048 executable in IDA",
-      troubleshooting: [],
     },
   };

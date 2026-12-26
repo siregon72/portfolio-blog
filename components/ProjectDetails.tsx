@@ -1,11 +1,9 @@
 import { SonnelyOverview } from "@/components/SonnelyOverview";
-import { getMessages, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/projects";
-import { DetailSection } from "@/components/DetailSection";
 import { FitAIOverview } from "@/components/FitAIOverview";
 import { ReverseEngineeringDetails } from "@/components/ReverseEngineeringDetails";
 import { HqBranchVpnDetails } from "@/components/HqBranchVpnDetails";
-import { Troubleshooting } from "@/components/Troubleshooting";
 
 export function ProjectDetails({
   project,
@@ -22,28 +20,21 @@ export function ProjectDetails({
     return <ReverseEngineeringDetails locale={locale} />;
   }
 
-  const { troubleshooting } = project;
-  const t = getMessages(locale);
-  const isFitAI = project.slug === "fitai";
-
-  if (!isFitAI && !troubleshooting.length) {
-    return null;
+  if (project.slug === "sonnely") {
+    return (
+      <div className="mt-20 space-y-24">
+        <SonnelyOverview locale={locale} />
+      </div>
+    );
   }
 
-  return (
-    <div className="mt-20 space-y-24">
-      {project.slug === "sonnely" && <SonnelyOverview locale={locale} />}
-      {isFitAI && <FitAIOverview locale={locale} />}
+  if (project.slug === "fitai") {
+    return (
+      <div className="mt-20">
+        <FitAIOverview locale={locale} />
+      </div>
+    );
+  }
 
-      {troubleshooting.length > 0 && (
-        <DetailSection
-          id="troubleshooting-heading"
-          label="Troubleshooting"
-          title={t.troubleshooting}
-        >
-          <Troubleshooting cases={troubleshooting} locale={locale} />
-        </DetailSection>
-      )}
-    </div>
-  );
+  return null;
 }

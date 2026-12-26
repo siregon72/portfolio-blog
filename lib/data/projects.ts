@@ -30,52 +30,6 @@ export const projects: readonly Project[] = [
     imageAlt: "어두운 배경 위의 Sonnely 로고",
     imageAspectRatio: 2400 / 1260,
     imageUnoptimized: true,
-    troubleshooting: [
-      {
-        title: "Electron에서 Tauri로 전환해 설치 용량 줄이기",
-        problem:
-          "castLabs Electron 앱은 Chromium을 함께 배포해 설치 파일이 컸습니다. 전곡 재생에 필요한 VMP 서명도 npm install을 실행할 때마다 다시 해야 했고, 매달 토큰을 재인증해야 했습니다.",
-        solution:
-          "2026년 12월 9일에 데스크톱 앱을 Tauri 2로 다시 만들었습니다. Windows에서는 WebView2로, macOS에서는 WKWebView로 웹 앱을 불러옵니다. Windows에서는 Edge의 Widevine으로 VMP 서명 없이 전곡을 재생할 수 있습니다.",
-        result:
-          "Windows 설치 파일은 전환 당시 약 1.5MB로 줄었고 현재는 약 2.2MB입니다. 배포 과정에서 VMP 서명 단계도 사라졌습니다.",
-      },
-      {
-        title: "단어별 가사 표시가 끊기는 현상",
-        problem:
-          "재생 위치를 100ms마다 React 상태에 기록하면서 가사 화면 전체가 매번 다시 렌더링됐습니다. 시간이 지날수록 단어에 색이 채워지는 동작이 끊겼습니다.",
-        solution:
-          "현재 가사 줄이 바뀔 때만 React가 가사 화면을 다시 렌더링하도록 했습니다. 단어별 진행률과 간주를 나타내는 점은 requestAnimationFrame으로 재생 시간에 맞춰 DOM에 직접 그렸습니다.",
-        result:
-          "가사 화면 전체를 반복해서 렌더링하지 않아도 단어마다 색이 부드럽게 채워집니다.",
-      },
-      {
-        title: "다음 곡 재생 전 대기 시간 줄이기",
-        problem:
-          "곡을 클릭한 뒤에야 재생 정보를 조회했고, Apple 재생 서버에 새로 연결하는 데 2~5초가 걸렸습니다. 약 10초 동안 요청이 없으면 별도 알림 없이 연결이 끊겨 다음 요청에서 ‘Failed to fetch’ 오류가 발생했습니다.",
-        solution:
-          "곡에 포인터를 올리면 재생 정보와 음원 앞부분을 미리 받아 두고, 클릭하면 준비된 항목을 setQueue에 바로 넘기도록 했습니다. MusicKit의 prepareToPlay는 재생 중인 곡의 전환을 끊을 수 있어 실제로 이어질 다음 곡에만 사용했습니다. 최대 30곡의 정보를 10분간 캐시하고 앱을 사용하는 동안 5초마다 작은 요청을 보내 연결을 유지했습니다.",
-        result:
-          "미리 불러온 곡을 클릭하면 재생 정보를 다시 조회하거나 서버에 새로 연결할 필요 없이 재생을 시작할 수 있게 됐습니다.",
-      },
-      {
-        title: "전체 재생 시 요청 제한 오류",
-        problem:
-          "곡 ID로 대기열을 만들면 MusicKit이 16곡씩 7개 요청을 동시에 보내 메타데이터를 다시 조회했습니다. Apple 서버가 HTTP 429를 반환하면서 재생이 시작되지 않았습니다.",
-        solution:
-          "setQueue({ songs: ids }) 대신 setQueue({ items })로 이미 불러온 곡 정보를 전달했습니다.",
-        result:
-          "메타데이터를 추가로 요청하지 않고 전체 재생을 시작할 수 있게 됐습니다.",
-      },
-      {
-        title: "대기열에서 같은 곡 구분하기",
-        problem:
-          "곡 ID를 React의 key와 이동 기준으로 사용해 같은 곡을 여러 번 추가하면 선택한 항목을 구분할 수 없었습니다.",
-        solution:
-          "곡 ID 대신 대기열의 위치를 기준으로 항목을 렌더링하고 이동하도록 변경했습니다.",
-        result: "같은 곡이 여러 번 있어도 선택한 항목만 옮길 수 있게 됐습니다.",
-      },
-    ],
   },
   {
     slug: "hq-branch-vpn",
@@ -93,7 +47,6 @@ export const projects: readonly Project[] = [
       "본사와 지사 네트워크를 IPsec 터널로 연결하고, 방화벽과 DNS까지 맞춰 지사 PC가 본사 서버를 내부 주소로 쓰도록 구축했습니다.",
     description:
       "VMware에 Debian 가상 머신 7대로 본사, 지사, 인터넷 구간을 만들고 두 지점을 IPsec 터널로 직접 연결해 본 개인 프로젝트입니다. 암호 방식은 AES-256-GCM으로 정하고, 터널에서 복호화된 통신을 구분하는 방화벽 규칙을 넣었습니다. 인터넷 구간에서 패킷을 캡처해 본사와 지사 사이의 통신이 암호화되는 것도 확인했습니다.",
-    troubleshooting: [],
   },
   {
     slug: "fitai",
@@ -110,26 +63,6 @@ export const projects: readonly Project[] = [
     image: "/projects/fitai.png",
     imageAlt: "FitAI 로고와 AI 가상 피팅 앱의 모바일 화면 목업",
     imageAspectRatio: 1920 / 1080,
-    troubleshooting: [
-      {
-        title: "원본 사진 그대로 반환 차단",
-        problem:
-          "AI가 옷을 입히지 않고 원본 사진을 그대로 반환해도 성공으로 처리되는 문제가 있었습니다.",
-        solution:
-          "생성된 이미지의 Base64 데이터를 업로드한 인물·의류·추가 의류 이미지와 비교해, 입력과 동일한 이미지라면 결과로 사용하지 않고 보정 지시를 설정해 다시 생성하도록 처리했습니다.",
-        result:
-          "원본과 같은 이미지는 결과로 노출되지 않고, 수정 지시와 함께 자동으로 다시 생성되도록 했습니다.",
-      },
-      {
-        title: "피팅 응답 속도 개선",
-        problem:
-          "생성·검증·재생성이 이어지면서 응답이 지연되고, 120초를 초과하는 경우가 발생했습니다.",
-        solution:
-          "검증 모델을 Gemini 2.5 Flash에서 3.5 Flash-Lite로 교체하고 thinkingLevel을 minimal로 설정했습니다. 전체 처리 기한을 85초로 두어 남은 시간이 30초 미만이면 재생성을 중단하고, 입력 이미지는 최대 너비 1800px·품질 88로 압축해 전송했습니다.",
-        result:
-          "배포 서버에서 5회 측정한 결과, 평균 응답 시간을 22.2초로 단축했습니다.",
-      },
-    ],
   },
   {
     slug: "2048-reverse-engineering",
@@ -145,6 +78,5 @@ export const projects: readonly Project[] = [
     image: "/projects/2048-reverse-engineering/main-functions.png",
     imageAlt: "IDA에서 2048 실행 파일의 함수 목록과 main 함수를 분석하는 화면",
     caseStudy: "2048-reverse-engineering",
-    troubleshooting: [],
   },
 ];

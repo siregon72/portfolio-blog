@@ -42,7 +42,6 @@ test("every project is fully translated into English", () => {
     const project = english[index];
     assert.equal(project.slug, korean.slug);
     assert.doesNotMatch(JSON.stringify(project), /[가-힣]/);
-    assert.equal(project.troubleshooting.length, korean.troubleshooting.length);
   }
 });
 

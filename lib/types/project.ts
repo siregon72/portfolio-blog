@@ -1,10 +1,3 @@
-export type ProjectTroubleshooting = {
-  readonly title: string;
-  readonly problem: string;
-  readonly solution: string;
-  readonly result: string;
-};
-
 export type Project = {
   readonly slug: string;
   readonly featured?: boolean;
@@ -25,7 +18,6 @@ export type Project = {
   readonly imageUnoptimized?: boolean;
   readonly imageAspectRatio?: number;
   readonly caseStudy?: "2048-reverse-engineering" | "hq-branch-vpn";
-  readonly troubleshooting: readonly ProjectTroubleshooting[];
 };
 
 export type ProjectTranslation = Pick<
@@ -37,6 +29,5 @@ export type ProjectTranslation = Pick<
   | "year"
   | "status"
   | "imageAlt"
-  | "troubleshooting"
 > &
   Partial<Pick<Project, "image">>;

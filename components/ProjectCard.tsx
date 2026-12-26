@@ -7,11 +7,9 @@ import type { Project } from "@/lib/projects";
 export function ProjectCard({
   project,
   locale,
-  heading: Heading = "h2",
 }: {
   project: Project;
   locale: Locale;
-  heading?: "h2" | "h3";
 }) {
   return (
     <li>
@@ -32,9 +30,9 @@ export function ProjectCard({
             {project.year}
             {project.openSource && ` · ${getMessages(locale).openSource}`}
           </p>
-          <Heading className="mt-2 text-xl font-semibold tracking-tight break-keep text-zinc-950 dark:text-zinc-50">
+          <h2 className="mt-2 text-xl font-semibold tracking-tight break-keep text-zinc-950 dark:text-zinc-50">
             {project.title}
-          </Heading>
+          </h2>
           <p className="mt-3 mb-5 text-sm leading-6 break-keep text-zinc-500 dark:text-zinc-400">
             {project.summary}
           </p>

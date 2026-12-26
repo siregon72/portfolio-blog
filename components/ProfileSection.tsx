@@ -27,7 +27,7 @@ export default function ProfileSection() {
             최시훈입니다.
           </h1>
           <p className="mt-4 max-w-3xl leading-7">
-            웹 서비스를 만들고, 리눅스와 네트워크 보안을 공부하고 있습니다.
+            리눅스와 네트워크 보안을 공부하고, 웹 서비스도 만들고 있습니다.
           </p>
           <div className="mt-10">
             <div className="mt-3 flex items-center gap-2">

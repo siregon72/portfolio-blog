@@ -5,17 +5,16 @@ import { cn } from "@/lib/utils";
 type TechnologyBadgesProps = {
   technologies: readonly string[];
   className?: string;
+  label?: string;
 };
 
 export function TechnologyBadges({
   technologies,
   className,
+  label = "사용 기술",
 }: TechnologyBadgesProps) {
   return (
-    <ul
-      className={cn("flex flex-wrap gap-2", className)}
-      aria-label="사용 기술"
-    >
+    <ul className={cn("flex flex-wrap gap-2", className)} aria-label={label}>
       {technologies.map((technology) => {
         const badge = getTechnology(technology);
 

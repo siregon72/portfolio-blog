@@ -45,6 +45,7 @@ test("projects appear in portfolio order with featured projects first", () => {
     projects.map(({ slug }) => slug),
     [
       "sonnely",
+      "hq-branch-vpn",
       "fitai",
       "2048-reverse-engineering",
       "soundmotion",
@@ -55,6 +56,6 @@ test("projects appear in portfolio order with featured projects first", () => {
     projects
       .filter((project) => project.featured)
       .map((project) => project.slug),
-    ["sonnely", "fitai"],
+    ["sonnely", "hq-branch-vpn", "fitai"],
   );
 });

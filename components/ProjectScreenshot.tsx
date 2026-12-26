@@ -47,7 +47,7 @@ export function ProjectScreenshot({
             }
             className={
               fullWidth
-                ? "object-contain"
+                ? "object-cover"
                 : "h-auto max-h-96 w-auto max-w-full object-contain"
             }
           />

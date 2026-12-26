@@ -3,9 +3,14 @@ import type { Project } from "@/lib/projects";
 import { DetailSection } from "@/components/DetailSection";
 import { FitAIOverview } from "@/components/FitAIOverview";
 import { ReverseEngineeringDetails } from "@/components/ReverseEngineeringDetails";
+import { HqBranchVpnDetails } from "@/components/HqBranchVpnDetails";
 import { Troubleshooting } from "@/components/Troubleshooting";
 
 export function ProjectDetails({ project }: { project: Project }) {
+  if (project.caseStudy === "hq-branch-vpn") {
+    return <HqBranchVpnDetails />;
+  }
+
   if (project.caseStudy === "2048-reverse-engineering") {
     return <ReverseEngineeringDetails />;
   }

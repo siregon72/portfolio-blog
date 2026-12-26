@@ -118,44 +118,4 @@ export const projectTranslations: Readonly<Record<string, ProjectTranslation>> =
         "The function list and main function of the 2048 executable in IDA",
       troubleshooting: [],
     },
-    soundmotion: {
-      title: "Sound Motion",
-      englishTitle: "SoundMotion",
-      summary:
-        "A responsive music player that moves naturally from finding music to playing it.",
-      description:
-        "SoundMotion is a music player that moves naturally from finding music to playing it. The layout centers on album art and track information to keep the focus on the music, with a dark theme and a responsive interface that is comfortable on any screen. The music player is built with Canvas.",
-      year: "2026",
-      status: "Development ended",
-      imageAlt: "SoundMotion music visualizer screen",
-      troubleshooting: [
-        {
-          title: "Frequent re-renders caused by Canvas updates",
-          problem:
-            "Real-time Canvas values were kept in useState, so the React component rendered again every time a value changed and the screen stuttered.",
-          solution:
-            "I moved the fast-changing Canvas values to useRef, separating them from React state and removing unnecessary re-renders.",
-          result:
-            "Rendering performance improved and the Canvas animation became smoother. I learned that useRef works well for values that change often but do not need to trigger a React render.",
-        },
-        {
-          title: "Audio state and screen state out of sync",
-          problem:
-            "The play button, elapsed time and selected track were managed separately, so the screen did not always match what the audio was actually doing.",
-          solution:
-            "I combined the current track, the playing state and the playback time into a single flow of state, and updated the screen from audio events.",
-          result:
-            "The player information now updates immediately when the track changes or the playback position moves.",
-        },
-        {
-          title: "Player layout problems on small screens",
-          problem:
-            "As the screen got narrower, the album information overlapped the playback controls and some buttons became too small to tap.",
-          solution:
-            "I designed a responsive layout that rearranges the information and controls for each screen size, and simplified the mobile interface around the core features.",
-          result:
-            "The most important information stays prominent on both desktop and mobile, and the main playback controls are easy to use.",
-        },
-      ],
-    },
   };

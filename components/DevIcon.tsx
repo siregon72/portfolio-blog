@@ -46,14 +46,9 @@ export function DevIcon({ locale }: { locale: Locale }) {
           >
             <div className="flex items-center gap-3">
               <IconBox icon={groupIcons[group.id]} />
-              <div className="min-w-0">
-                <h3 id={group.id} className="font-semibold">
-                  {group.label}
-                </h3>
-                <p className="text-sm break-keep text-zinc-500 dark:text-zinc-400">
-                  {group.description[locale]}
-                </p>
-              </div>
+              <h3 id={group.id} className="min-w-0 font-semibold">
+                {group.label}
+              </h3>
             </div>
             <ul
               className="mt-5 flex flex-wrap gap-2"

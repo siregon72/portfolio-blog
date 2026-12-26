@@ -37,8 +37,10 @@ const troubleshootingCases = [
     problem: (
       <>
         <p>
-          R1과 R3의 터널은 ESTABLISHED였지만, Client2에서 본사 서버로 보낸 핑에
-          R2가 Destination Net Unreachable로 응답했습니다.
+          R1과 R3의 터널은 <code className="font-mono">ESTABLISHED</code>였지만,
+          Client2에서 본사 서버로 보낸 핑에 R2가{" "}
+          <code className="font-mono">Destination Net Unreachable</code>로
+          응답했습니다.
         </p>
         <ProjectScreenshot
           src={`${imagePath}/ping-unreachable.png`}
@@ -49,13 +51,19 @@ const troubleshootingCases = [
         />
       </>
     ),
-    cause:
-      "R3의 SNAT 규칙이 출발지 주소를 210.110.20.1로 먼저 바꿨습니다. 터널은 출발지가 172.16.10.0/24인 패킷만 받기 때문에, 핑이 터널로 들어가지 못하고 인터넷 구간으로 나갔습니다.",
+    cause: (
+      <>
+        R3의 <code className="font-mono">SNAT</code> 규칙이 출발지 주소를
+        210.110.20.1로 먼저 바꿨습니다. 터널은 출발지가 172.16.10.0/24인 패킷만
+        받기 때문에, 핑이 터널로 들어가지 못하고 인터넷 구간으로 나갔습니다.
+      </>
+    ),
     solution: (
       <>
         <p>
-          지사에서 본사로 가는 통신은 주소를 바꾸지 않도록 SNAT 규칙 위에 예외를
-          추가했습니다. 반대 방향을 위해 R1에도 같은 예외를 넣었습니다.
+          지사에서 본사로 가는 통신은 주소를 바꾸지 않도록{" "}
+          <code className="font-mono">SNAT</code> 규칙 위에 예외를 추가했습니다.
+          반대 방향을 위해 R1에도 같은 예외를 넣었습니다.
         </p>
         <CodeBlock label="R3 · /etc/nftables.conf (SNAT)">
           {
@@ -75,40 +83,20 @@ const troubleshootingCases = [
       <>
         <p>
           R1의 터널 카운터에 들어온 패킷은 336바이트(4개), 나간 패킷은 0바이트로
-          표시됐습니다. 패킷이 R1까지는 왔고, FORWARD의 기본 차단 정책에
-          막혔다는 뜻이었습니다.
+          표시됐습니다. 패킷이 R1까지는 왔고,{" "}
+          <code className="font-mono">FORWARD</code>의 기본 차단 정책에 막혔다는
+          뜻이었습니다.
         </p>
-        <ProjectScreenshot
-          src={`${imagePath}/tunnel-counters.png`}
-          width={1560}
-          height={112}
-          alt="R1의 IPsec 상태에서 수신 336 bytes_i와 4개 패킷, 송신 0 bytes_o를 표시한 화면"
-          caption="R1의 터널 카운터 · 336 bytes_i, 0 bytes_o"
-        />
+        <CodeBlock label="R1 · ipsec statusall">
+          {
+            "IPSec{1}:  INSTALLED, TUNNEL, reqid 1, ESP SPIs: cb06b5ff_i c0650b40_o\nIPSec{1}:  AES_GCM_16_256, 336 bytes_i (4 pkts, 101s ago), 0 bytes_o, rekeying in 36 minutes\nIPSec{1}:   192.168.10.0/24 === 172.16.10.0/24"
+          }
+        </CodeBlock>
       </>
     ),
     solution:
       "방화벽을 모두 여는 대신, IPsec에서 복호화된 지사 통신만 허용하는 규칙을 추가했습니다.",
     result: "Client2에서 본사 서버 192.168.10.1까지 핑이 오갔습니다.",
-  },
-  {
-    title: "strongSwan이 사전 공유 키를 읽지 못하는 문제",
-    problem:
-      "키를 저장했는데도 strongSwan이 읽는 /etc/ipsec.secrets에는 키가 없었습니다.",
-    cause: "파일 이름에서 s가 빠진 /etc/ipsec.secret에 키가 저장돼 있었습니다.",
-    solution:
-      "키를 /etc/ipsec.secrets로 옮기고 R1과 R3에 같은 값이 들어 있는지 확인했습니다.",
-    result: "두 라우터가 서로를 인증하고 터널을 연결했습니다.",
-  },
-  {
-    title: "Debian 13에서 ipsec 명령을 찾을 수 없는 문제",
-    problem:
-      "strongswan 패키지를 설치했지만 R3에서 ipsec 명령이 실행되지 않았습니다.",
-    cause:
-      "Debian 13의 strongswan 패키지는 ipsec 대신 swanctl을 쓰는 구성을 기본으로 설치합니다.",
-    solution: "ipsec.conf 방식에 필요한 strongswan-charon을 설치했습니다.",
-    result:
-      "R1과 R3에서 같은 방식으로 터널을 설정하고 관리할 수 있게 됐습니다.",
   },
 ] satisfies readonly TroubleshootingCase[];
 
@@ -123,7 +111,7 @@ export function HqBranchVpnDetails() {
             내부 주소에 닿을 수 없습니다.
           </p>
           <p className={paragraphStyle}>
-            주소는 모두 VMware 가상 네트워크 안에서만 쓰는 실습용 주소입니다.
+            주소는 모두 VMware 가상 네트워크 안에서만 쓰는 테스트용 주소입니다.
           </p>
           <ProjectScreenshot
             src={`${imagePath}/topology.png`}
@@ -137,9 +125,9 @@ export function HqBranchVpnDetails() {
             <table className="w-full table-fixed text-left text-xs leading-6 sm:text-sm">
               <caption className="sr-only">네트워크 장비별 역할과 주소</caption>
               <colgroup>
-                <col className="w-1/4" />
-                <col className="w-1/4" />
-                <col className="w-1/2" />
+                <col className="w-[32%]" />
+                <col className="w-[24%]" />
+                <col className="w-[44%]" />
               </colgroup>
               <thead className="border-b border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-300">
                 <tr>
@@ -165,9 +153,8 @@ export function HqBranchVpnDetails() {
                     </th>
                     <td className="px-3 py-3 align-top sm:px-4">{role}</td>
                     <td className="px-3 py-3 align-top font-mono sm:px-4">
-                      {addresses.map((address, index) => (
-                        <span key={address} className="inline-block">
-                          {index > 0 && <span aria-hidden="true"> / </span>}
+                      {addresses.map((address) => (
+                        <span key={address} className="block">
                           {address}
                         </span>
                       ))}
@@ -184,9 +171,8 @@ export function HqBranchVpnDetails() {
         <div className="min-w-0 space-y-5">
           <p className={paragraphStyle}>
             R1과 R3에 strongSwan을 설정해 192.168.10.0/24와 172.16.10.0/24를
-            터널로 묶었습니다. 강의 자료의 3DES와 SHA-1 대신 AES-256-GCM과
-            ECP-384를 쓰고, 끝에 !를 붙여 정해 둔 암호 방식만 협상하도록
-            했습니다.
+            터널로 묶었습니다. 오래된 3DES와 SHA-1 대신 AES-256-GCM과 ECP-384를
+            쓰고, 끝에 !를 붙여 정해 둔 암호 방식만 협상하도록 했습니다.
           </p>
           <CodeBlock label="R1 · /etc/ipsec.conf">
             {
@@ -206,13 +192,13 @@ export function HqBranchVpnDetails() {
       <AnalysisSection id="firewall" number="03" title="방화벽">
         <div className="min-w-0 space-y-5">
           <p className={paragraphStyle}>
-            R1의 FORWARD는 기본 차단이고, 외부에는 웹(80, 443)과 DNS(53)만
-            열었습니다.
+            R1의 <code className="font-mono">FORWARD</code>는 기본 차단이고,
+            외부에는 웹(80, 443)과 DNS(53)만 열었습니다.
           </p>
           <p className={paragraphStyle}>
-            지사 통신은 meta ipsec exists로 IPsec에서 복호화된 패킷인지 함께
-            확인합니다. 암호화되지 않은 패킷은 출발지가 지사 주소여도 이 규칙에
-            해당하지 않습니다.
+            지사 통신은 <code className="font-mono">meta ipsec exists</code>로
+            IPsec에서 복호화된 패킷인지 함께 확인합니다. 암호화되지 않은 패킷은
+            출발지가 지사 주소여도 이 규칙에 해당하지 않습니다.
           </p>
         </div>
         <CodeBlock label="R1 · /etc/nftables.conf (FORWARD)">
@@ -246,8 +232,9 @@ export function HqBranchVpnDetails() {
         <p className={paragraphStyle}>
           지사에서 본사로 핑을 보내며 R2에서 패킷을 캡처하니 ESP 패킷으로
           보였습니다. ICMP만 골라 캡처했을 때는 한 건도 잡히지 않았습니다. ESP의
-          SPI(cb06b5ff, c0650b40)도 R1의 터널 정보와 같아 이 터널로 오간
-          통신임을 확인했습니다.
+          SPI(<code className="font-mono">cb06b5ff</code>,{" "}
+          <code className="font-mono">c0650b40</code>)도 R1의 터널 정보와 같아
+          이 터널로 오간 통신임을 확인했습니다.
         </p>
         <div className="min-w-0 space-y-4">
           <ProjectScreenshot
@@ -274,18 +261,6 @@ export function HqBranchVpnDetails() {
         titleClassName="text-2xl sm:text-3xl"
       >
         <Troubleshooting cases={troubleshootingCases} />
-      </DetailSection>
-
-      <DetailSection
-        id="next-heading"
-        label="Next"
-        title="남은 과제"
-        titleClassName="text-2xl sm:text-3xl"
-      >
-        <ul className="mt-8 list-disc space-y-4 pl-5 leading-7 text-zinc-700 marker:text-zinc-500 dark:text-zinc-300 dark:marker:text-zinc-400">
-          <li>사전 공유 키 인증을 인증서 인증으로 바꾸기</li>
-          <li>ipsec.conf 설정을 swanctl 방식으로 옮기기</li>
-        </ul>
       </DetailSection>
     </div>
   );

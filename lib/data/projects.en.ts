@@ -114,7 +114,8 @@ export const projectTranslations: Readonly<Record<string, ProjectTranslation>> =
         "I analyzed the executable of the open source game 2048 in IDA, found the logic that calculates the score, and changed the points awarded by patching the binary instead of editing the source code.",
       year: "2026",
       status: "Analyzed and patched",
-      imageAlt: "The 2048 game running after the binary patch",
+      imageAlt:
+        "The function list and main function of the 2048 executable in IDA",
       troubleshooting: [],
     },
     soundmotion: {

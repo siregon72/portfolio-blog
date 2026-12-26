@@ -9,6 +9,7 @@ type ProjectVisualProps = {
   locale: Locale;
   unoptimized?: boolean;
   aspectRatio?: number;
+  sizes?: string;
   className?: string;
 };
 
@@ -18,6 +19,7 @@ export function ProjectVisual({
   locale,
   unoptimized,
   aspectRatio,
+  sizes = "(min-width: 1280px) 1200px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)",
   className,
 }: ProjectVisualProps) {
   return (
@@ -34,7 +36,7 @@ export function ProjectVisual({
           alt={alt}
           unoptimized={unoptimized}
           fill
-          sizes="(min-width: 1280px) 1200px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)"
+          sizes={sizes}
           className="object-cover"
         />
       ) : (

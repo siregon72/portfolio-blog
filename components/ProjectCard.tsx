@@ -1,9 +1,8 @@
-import { OpenSourceBadge } from "@/components/OpenSourceBadge";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
-import { localePath, type Locale } from "@/lib/i18n";
-import type { Project } from "@/lib/projects";
+import { ProjectVisual } from "@/components/ProjectVisual";
 import { TechnologyBadges } from "@/components/TechnologyBadges";
+import { getMessages, localePath, type Locale } from "@/lib/i18n";
+import type { Project } from "@/lib/projects";
 
 export function ProjectCard({
   project,
@@ -16,26 +15,34 @@ export function ProjectCard({
     <li>
       <Link
         href={localePath(locale, `/projects/${project.slug}`)}
-        className="group block rounded-2xl border border-zinc-200 p-6 outline-none transition-colors hover:border-zinc-400 hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-ring sm:p-8 dark:border-zinc-800 dark:hover:border-zinc-600 dark:hover:bg-zinc-900/50"
+        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200 outline-none transition-colors hover:border-zinc-400 focus-visible:ring-2 focus-visible:ring-ring dark:border-zinc-800 dark:hover:border-zinc-600"
       >
-        <div className="flex flex-wrap items-center gap-3">
-          <h3 className="flex items-center gap-2 text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl dark:text-zinc-50">
-            {project.title}
-            <ChevronRight
-              aria-hidden="true"
-              className="size-5 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-1"
-            />
-          </h3>
-          {project.openSource && <OpenSourceBadge locale={locale} />}
-        </div>
-        <p className="mt-3 leading-7 text-zinc-500 dark:text-zinc-400">
-          {project.summary}
-        </p>
-        <TechnologyBadges
-          technologies={project.technologies}
+        <ProjectVisual
+          image={project.image}
+          alt=""
           locale={locale}
-          className="mt-5"
+          unoptimized={project.imageUnoptimized}
+          sizes="(min-width: 1280px) 590px, (min-width: 768px) 50vw, calc(100vw - 48px)"
+          className="border-0 border-b"
         />
+        <div className="flex flex-1 flex-col p-6">
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            {project.year}
+            {project.openSource && ` · ${getMessages(locale).openSource}`}
+          </p>
+          <h2 className="mt-2 text-xl font-semibold tracking-tight break-keep text-zinc-950 dark:text-zinc-50">
+            {project.title}
+          </h2>
+          <p className="mt-3 mb-5 text-sm leading-6 break-keep text-zinc-500 dark:text-zinc-400">
+            {project.summary}
+          </p>
+          <TechnologyBadges
+            technologies={project.technologies}
+            locale={locale}
+            compact
+            className="mt-auto gap-1.5"
+          />
+        </div>
       </Link>
     </li>
   );

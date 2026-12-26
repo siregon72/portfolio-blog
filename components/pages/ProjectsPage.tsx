@@ -9,7 +9,7 @@ export function ProjectsPage({ locale }: { locale: Locale }) {
         Projects
       </h1>
       <ul
-        className="mt-8 grid gap-4"
+        className="mt-8 grid gap-6 md:grid-cols-2"
         aria-label={getMessages(locale).projectList}
       >
         {getProjects(locale).map((project) => (

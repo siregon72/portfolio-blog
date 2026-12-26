@@ -1,6 +1,12 @@
 export type Skill = {
   name: string;
-  logo?: { file: string; color: string };
+  logo?: {
+    file: string;
+    color: string;
+    size?: string;
+    // The logo already spells the name, so the text is only for screen readers.
+    wordmark?: boolean;
+  };
 };
 
 export const skillGroups: {
@@ -61,12 +67,27 @@ export const skillGroups: {
     id: "tool-skills",
     label: "Virtualization & Tools",
     skills: [
-      { name: "VMware" },
+      {
+        name: "VMware",
+        logo: {
+          file: "vmware",
+          color: "bg-current",
+          size: "h-3 w-18",
+          wordmark: true,
+        },
+      },
       {
         name: "Wireshark",
         logo: { file: "wireshark", color: "bg-[#1679a7] dark:bg-[#4db5e6]" },
       },
-      { name: "Packet Tracer" },
+      {
+        name: "Packet Tracer",
+        logo: {
+          file: "cisco",
+          color: "bg-current",
+          size: "h-4.5 w-8.5",
+        },
+      },
       { name: "Git", logo: { file: "git", color: "bg-[#f05032]" } },
       { name: "GitHub", logo: { file: "github", color: "bg-current" } },
     ],

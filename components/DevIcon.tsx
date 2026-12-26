@@ -22,7 +22,11 @@ export function DevIcon() {
                   className="flex items-center gap-2 rounded-lg bg-zinc-100 px-3 py-1.5 text-sm font-medium text-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
                 >
                   {skill.logo && <SkillLogo logo={skill.logo} />}
-                  {skill.name}
+                  <span
+                    className={skill.logo?.wordmark ? "sr-only" : undefined}
+                  >
+                    {skill.name}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -38,7 +42,7 @@ function SkillLogo({ logo }: { logo: NonNullable<Skill["logo"]> }) {
     <span
       aria-hidden="true"
       style={{ maskImage: `url(/icons/mono/${logo.file}.svg)` }}
-      className={`size-4 shrink-0 mask-contain mask-center mask-no-repeat ${logo.color}`}
+      className={`${logo.size ?? "size-4"} shrink-0 mask-contain mask-center mask-no-repeat ${logo.color}`}
     />
   );
 }

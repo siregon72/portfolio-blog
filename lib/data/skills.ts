@@ -2,7 +2,6 @@ export type Skill = {
   readonly name: string;
   readonly color: string;
   readonly icon?: string;
-  readonly darkText?: boolean;
 };
 
 type SkillGroup = {
@@ -19,17 +18,13 @@ export const skillGroups: readonly SkillGroup[] = [
       { name: "nftables", color: "#2a6496" },
       { name: "IPsec", color: "#2a6496" },
       { name: "BIND 9", color: "#2a6496" },
-      { name: "Cilium", color: "#f8c517", icon: "cilium", darkText: true },
       { name: "tcpdump", color: "#356b63" },
     ],
   },
   {
     id: "linux-skills",
-    label: "Linux & Container",
-    skills: [
-      { name: "Debian", color: "#a81d33", icon: "debian" },
-      { name: "Kubernetes", color: "#326ce5", icon: "kubernetes" },
-    ],
+    label: "Linux",
+    skills: [{ name: "Debian", color: "#a81d33", icon: "debian" }],
   },
   {
     id: "reversing-skills",

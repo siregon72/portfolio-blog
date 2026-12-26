@@ -28,3 +28,17 @@ export type Project = {
   readonly contributions: readonly string[];
   readonly troubleshooting: readonly ProjectTroubleshooting[];
 };
+
+export type ProjectTranslation = Pick<
+  Project,
+  | "title"
+  | "englishTitle"
+  | "summary"
+  | "description"
+  | "year"
+  | "status"
+  | "imageAlt"
+  | "contributions"
+  | "troubleshooting"
+> &
+  Partial<Pick<Project, "image">>;

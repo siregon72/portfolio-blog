@@ -1,6 +1,7 @@
 import { AnalysisSection, CodeBlock } from "@/components/CaseStudy";
 import { DetailSection } from "@/components/DetailSection";
 import { ProjectScreenshot } from "@/components/ProjectScreenshot";
+import type { Locale } from "@/lib/i18n";
 import {
   Troubleshooting,
   type TroubleshootingCase,
@@ -31,76 +32,80 @@ const devices = [
   { name: "InternetClient", role: "외부 PC", addresses: ["110.28.77.101"] },
 ] as const;
 
-const troubleshootingCases = [
-  {
-    title: "터널은 연결됐지만 핑이 가지 않는 문제",
-    problem: (
-      <>
-        <p>
-          R1과 R3의 터널은 <code className="font-mono">ESTABLISHED</code>였지만,
-          Client2에서 본사 서버로 보낸 핑에 R2가{" "}
-          <code className="font-mono">Destination Net Unreachable</code>로
-          응답했습니다.
-        </p>
-        <ProjectScreenshot
-          src={`${imagePath}/ping-unreachable.png`}
-          width={716}
-          height={162}
-          alt="Client2에서 192.168.10.1로 보낸 핑 네 번에 R2가 Destination Net Unreachable을 반환한 화면"
-          caption="R2(210.110.20.254)가 돌려보낸 응답"
-        />
-      </>
-    ),
-    cause: (
-      <>
-        R3의 <code className="font-mono">SNAT</code> 규칙이 출발지 주소를
-        210.110.20.1로 먼저 바꿨습니다. 터널은 출발지가 172.16.10.0/24인 패킷만
-        받기 때문에, 핑이 터널로 들어가지 못하고 인터넷 구간으로 나갔습니다.
-      </>
-    ),
-    solution: (
-      <>
-        <p>
-          지사에서 본사로 가는 통신은 주소를 바꾸지 않도록{" "}
-          <code className="font-mono">SNAT</code> 규칙 위에 예외를 추가했습니다.
-          반대 방향을 위해 R1에도 같은 예외를 넣었습니다.
-        </p>
-        <CodeBlock label="R3 · /etc/nftables.conf (SNAT)">
-          {
-            'ip saddr 172.16.10.0/24 ip daddr 192.168.10.0/24 accept\noifname "ens33" ip saddr 172.16.10.0/24 snat to 210.110.20.1'
-          }
-        </CodeBlock>
-      </>
-    ),
-    result:
-      "핑이 인터넷 구간으로 나가지 않고 터널로 들어가 R1까지 도착했습니다.",
-  },
-  {
-    title: "터널로 들어온 패킷이 본사에서 사라지는 문제",
-    problem:
-      "NAT 예외를 추가한 뒤 오류 응답은 사라졌지만, 핑의 응답이 돌아오지 않았습니다.",
-    cause: (
-      <>
-        <p>
-          R1의 터널 카운터에 들어온 패킷은 336바이트(4개), 나간 패킷은 0바이트로
-          표시됐습니다. 패킷이 R1까지는 왔고,{" "}
-          <code className="font-mono">FORWARD</code>의 기본 차단 정책에 막혔다는
-          뜻이었습니다.
-        </p>
-        <CodeBlock label="R1 · ipsec statusall">
-          {
-            "IPSec{1}:  INSTALLED, TUNNEL, reqid 1, ESP SPIs: cb06b5ff_i c0650b40_o\nIPSec{1}:  AES_GCM_16_256, 336 bytes_i (4 pkts, 101s ago), 0 bytes_o, rekeying in 36 minutes\nIPSec{1}:   192.168.10.0/24 === 172.16.10.0/24"
-          }
-        </CodeBlock>
-      </>
-    ),
-    solution:
-      "방화벽을 모두 여는 대신, IPsec에서 복호화된 지사 통신만 허용하는 규칙을 추가했습니다.",
-    result: "Client2에서 본사 서버 192.168.10.1까지 핑이 오갔습니다.",
-  },
-] satisfies readonly TroubleshootingCase[];
+function getTroubleshootingCases(locale: Locale) {
+  return [
+    {
+      title: "터널은 연결됐지만 핑이 가지 않는 문제",
+      problem: (
+        <>
+          <p>
+            R1과 R3의 터널은 <code className="font-mono">ESTABLISHED</code>
+            였지만, Client2에서 본사 서버로 보낸 핑에 R2가{" "}
+            <code className="font-mono">Destination Net Unreachable</code>로
+            응답했습니다.
+          </p>
+          <ProjectScreenshot
+            locale={locale}
+            src={`${imagePath}/ping-unreachable.png`}
+            width={716}
+            height={162}
+            alt="Client2에서 192.168.10.1로 보낸 핑 네 번에 R2가 Destination Net Unreachable을 반환한 화면"
+            caption="R2(210.110.20.254)가 돌려보낸 응답"
+          />
+        </>
+      ),
+      cause: (
+        <>
+          R3의 <code className="font-mono">SNAT</code> 규칙이 출발지 주소를
+          210.110.20.1로 먼저 바꿨습니다. 터널은 출발지가 172.16.10.0/24인
+          패킷만 받기 때문에, 핑이 터널로 들어가지 못하고 인터넷 구간으로
+          나갔습니다.
+        </>
+      ),
+      solution: (
+        <>
+          <p>
+            지사에서 본사로 가는 통신은 주소를 바꾸지 않도록{" "}
+            <code className="font-mono">SNAT</code> 규칙 위에 예외를
+            추가했습니다. 반대 방향을 위해 R1에도 같은 예외를 넣었습니다.
+          </p>
+          <CodeBlock label="R3 · /etc/nftables.conf (SNAT)">
+            {
+              'ip saddr 172.16.10.0/24 ip daddr 192.168.10.0/24 accept\noifname "ens33" ip saddr 172.16.10.0/24 snat to 210.110.20.1'
+            }
+          </CodeBlock>
+        </>
+      ),
+      result:
+        "핑이 인터넷 구간으로 나가지 않고 터널로 들어가 R1까지 도착했습니다.",
+    },
+    {
+      title: "터널로 들어온 패킷이 본사에서 사라지는 문제",
+      problem:
+        "NAT 예외를 추가한 뒤 오류 응답은 사라졌지만, 핑의 응답이 돌아오지 않았습니다.",
+      cause: (
+        <>
+          <p>
+            R1의 터널 카운터에 들어온 패킷은 336바이트(4개), 나간 패킷은
+            0바이트로 표시됐습니다. 패킷이 R1까지는 왔고,{" "}
+            <code className="font-mono">FORWARD</code>의 기본 차단 정책에
+            막혔다는 뜻이었습니다.
+          </p>
+          <CodeBlock label="R1 · ipsec statusall">
+            {
+              "IPSec{1}:  INSTALLED, TUNNEL, reqid 1, ESP SPIs: cb06b5ff_i c0650b40_o\nIPSec{1}:  AES_GCM_16_256, 336 bytes_i (4 pkts, 101s ago), 0 bytes_o, rekeying in 36 minutes\nIPSec{1}:   192.168.10.0/24 === 172.16.10.0/24"
+            }
+          </CodeBlock>
+        </>
+      ),
+      solution:
+        "방화벽을 모두 여는 대신, IPsec에서 복호화된 지사 통신만 허용하는 규칙을 추가했습니다.",
+      result: "Client2에서 본사 서버 192.168.10.1까지 핑이 오갔습니다.",
+    },
+  ] satisfies readonly TroubleshootingCase[];
+}
 
-export function HqBranchVpnDetails() {
+export function HqBranchVpnDetails({ locale }: { locale: Locale }) {
   return (
     <div className="mt-16 space-y-16 sm:mt-20 sm:space-y-24">
       <AnalysisSection id="network-topology" number="01" title="네트워크 구성">
@@ -114,6 +119,7 @@ export function HqBranchVpnDetails() {
             주소는 모두 VMware 가상 네트워크 안에서만 쓰는 테스트용 주소입니다.
           </p>
           <ProjectScreenshot
+            locale={locale}
             src={`${imagePath}/topology.png`}
             width={1920}
             height={1080}
@@ -181,6 +187,7 @@ export function HqBranchVpnDetails() {
           </CodeBlock>
         </div>
         <ProjectScreenshot
+          locale={locale}
           src={`${imagePath}/tunnel-established.png`}
           width={1846}
           height={356}
@@ -216,6 +223,7 @@ export function HqBranchVpnDetails() {
           192.168.10.1로 받습니다.
         </p>
         <ProjectScreenshot
+          locale={locale}
           src={`${imagePath}/dns-view.png`}
           width={716}
           height={270}
@@ -238,6 +246,7 @@ export function HqBranchVpnDetails() {
         </p>
         <div className="min-w-0 space-y-4">
           <ProjectScreenshot
+            locale={locale}
             src={`${imagePath}/isp-esp.png`}
             width={1648}
             height={496}
@@ -245,6 +254,7 @@ export function HqBranchVpnDetails() {
             caption="R2에서 캡처한 ESP 패킷"
           />
           <ProjectScreenshot
+            locale={locale}
             src={`${imagePath}/isp-icmp.png`}
             width={1400}
             height={252}
@@ -260,7 +270,10 @@ export function HqBranchVpnDetails() {
         title="문제 해결 과정"
         titleClassName="text-2xl sm:text-3xl"
       >
-        <Troubleshooting cases={troubleshootingCases} />
+        <Troubleshooting
+          cases={getTroubleshootingCases(locale)}
+          locale={locale}
+        />
       </DetailSection>
     </div>
   );

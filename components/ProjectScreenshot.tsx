@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Dialog } from "@base-ui/react/dialog";
 import { Expand, X } from "lucide-react";
 import { ExternalLink } from "@/components/ExternalLink";
+import { getMessages, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type ProjectScreenshotProps = {
@@ -12,6 +13,7 @@ type ProjectScreenshotProps = {
   caption: string;
   width: number;
   height: number;
+  locale: Locale;
   fullWidth?: boolean;
 };
 
@@ -21,13 +23,16 @@ export function ProjectScreenshot({
   caption,
   width,
   height,
+  locale,
   fullWidth = false,
 }: ProjectScreenshotProps) {
+  const t = getMessages(locale);
+
   return (
     <figure className="min-w-0">
       <Dialog.Root>
         <Dialog.Trigger
-          aria-label={`${caption} 확대 보기`}
+          aria-label={`${caption} ${t.zoom}`}
           className={cn(
             "group relative flex w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-xl border border-zinc-200 outline-none transition-colors hover:border-zinc-400 focus-visible:ring-2 focus-visible:ring-ring dark:border-zinc-800 dark:hover:border-zinc-600",
             fullWidth ? "bg-white" : "bg-zinc-100 dark:bg-zinc-900",
@@ -63,14 +68,14 @@ export function ProjectScreenshot({
                 {caption}
               </Dialog.Title>
               <Dialog.Close
-                aria-label="확대 이미지 닫기"
+                aria-label={t.closeZoom}
                 className="flex size-10 shrink-0 items-center justify-center rounded-lg text-zinc-500 outline-none hover:bg-zinc-100 focus-visible:ring-2 focus-visible:ring-ring dark:text-zinc-400 dark:hover:bg-zinc-900"
               >
                 <X aria-hidden="true" className="size-5" />
               </Dialog.Close>
             </div>
             <Dialog.Description className="sr-only">
-              {alt}. 아래 링크로 원본 크기의 이미지를 볼 수 있습니다.
+              {alt}. {t.zoomHint}
             </Dialog.Description>
             <div className="min-h-0 overflow-auto overscroll-contain p-3 sm:p-5">
               <Image
@@ -86,7 +91,7 @@ export function ProjectScreenshot({
               href={src}
               className="shrink-0 border-t border-zinc-200 px-4 py-3 text-center text-sm text-zinc-500 underline underline-offset-4 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring dark:border-zinc-800 dark:text-zinc-400"
             >
-              원본 크기로 보기
+              {t.openOriginal}
             </ExternalLink>
           </Dialog.Popup>
         </Dialog.Portal>

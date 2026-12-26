@@ -4,7 +4,7 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 
-export function ModeToggle() {
+export function ModeToggle({ label }: { label: string }) {
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
@@ -14,7 +14,7 @@ export function ModeToggle() {
       size="icon"
       className="relative"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      aria-label="다크모드 전환"
+      aria-label={label}
     >
       <Sun
         aria-hidden="true"

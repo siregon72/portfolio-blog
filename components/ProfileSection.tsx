@@ -1,15 +1,19 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { ExternalLink } from "@/components/ExternalLink";
+import { getMessages, type Locale } from "@/lib/i18n";
 
-export default function ProfileSection() {
+export default function ProfileSection({ locale }: { locale: Locale }) {
+  const t = getMessages(locale);
+
   return (
     <section className="border-b border-zinc-200 pb-12 dark:border-zinc-800">
       <div className="grid items-center gap-8 sm:grid-cols-[10rem_minmax(0,1fr)]">
         <div className="relative aspect-3/4 w-32 overflow-hidden rounded-2xl border border-zinc-200 bg-linear-to-br from-zinc-100 to-zinc-200 shadow-sm sm:w-40 dark:border-zinc-700 dark:from-zinc-800 dark:to-zinc-900">
           <Image
             src="/profile/devprofile.jpeg"
-            alt="프로필 사진"
+            alt={t.profilePhoto}
             fill
             sizes="(min-width: 640px) 160px, 128px"
             preload
@@ -19,28 +23,31 @@ export default function ProfileSection() {
 
         <div className="min-w-0">
           <h1 className="text-3xl font-bold tracking-tight break-keep text-zinc-950 sm:text-5xl dark:text-zinc-50">
-            안녕하세요,
-            <br />
-            <span className="inline-block bg-linear-to-r from-zinc-950 to-zinc-950/20 bg-clip-text text-transparent dark:from-white dark:to-white/20">
-              네트워크 보안 엔지니어&nbsp;
-            </span>
-            최시훈입니다.
+            {locale === "ko" ? (
+              <>
+                안녕하세요,
+                <br />
+                <JobTitle>네트워크 보안 엔지니어&nbsp;</JobTitle>
+                최시훈입니다.
+              </>
+            ) : (
+              <>
+                Hi, I&apos;m Sihoon Choi,
+                <br />a <JobTitle>network security engineer</JobTitle>.
+              </>
+            )}
           </h1>
-          <p className="mt-4 max-w-3xl leading-7">
-            리눅스와 네트워크 보안을 공부하고, 웹 서비스도 만들고 있습니다.
-          </p>
+          <p className="mt-4 max-w-3xl leading-7">{t.intro}</p>
           <div className="mt-10">
             <div className="mt-3 flex items-center gap-2">
               <Image
                 src="/icons/gbsw.webp"
-                alt="경북소프트웨어마이스터고등학교 로고"
+                alt={t.schoolLogo}
                 width={24}
                 height={24}
                 className="size-6 rounded-md"
               />
-              <p className="text-zinc-500 dark:text-zinc-400">
-                경북소프트웨어마이스터고등학교
-              </p>
+              <p className="text-zinc-500 dark:text-zinc-400">{t.school}</p>
             </div>
             <ExternalLink
               href="https://github.com/siregon72"
@@ -65,5 +72,13 @@ export default function ProfileSection() {
         </div>
       </div>
     </section>
+  );
+}
+
+function JobTitle({ children }: { children: ReactNode }) {
+  return (
+    <span className="inline-block bg-linear-to-r from-zinc-950 to-zinc-950/20 bg-clip-text text-transparent dark:from-white dark:to-white/20">
+      {children}
+    </span>
   );
 }

@@ -1,6 +1,7 @@
 import { AnalysisSection, CodeBlock } from "@/components/CaseStudy";
 import { ArrowDown } from "lucide-react";
 import { ProjectScreenshot } from "@/components/ProjectScreenshot";
+import type { Locale } from "@/lib/i18n";
 import { DetailSection } from "@/components/DetailSection";
 import { ExternalLink } from "@/components/ExternalLink";
 import {
@@ -11,49 +12,53 @@ import {
 const imagePath = "/projects/2048-reverse-engineering";
 const paragraphStyle = "leading-7 text-zinc-600 dark:text-zinc-400";
 
-const troubleshootingCases = [
-  {
-    title: "IDA에서 ARM64 바이너리를 열 수 없음",
-    problem:
-      "Apple Silicon Mac에서 기본으로 컴파일한 실행 파일을 IDA로 열었지만, 설치된 IDA 버전에서 ARM 프로세서를 지원하지 않아 분석할 수 없었습니다.",
-    cause: "clang이 기본적으로 ARM64 Mach-O 실행 파일을 생성하고 있었습니다.",
-    solution: (
-      <>
-        <p>분석용 바이너리를 x86-64 아키텍처로 다시 컴파일했습니다.</p>
-        <CodeBlock label="x86-64 분석용 바이너리 컴파일">
-          {"clang -arch x86_64 -O0 2048.c -o 2048_x86"}
-        </CodeBlock>
-        <p>
-          그 결과 IDA에서 정상적으로 x86-64 Assembly를 분석할 수 있었습니다.
-        </p>
-      </>
-    ),
-  },
-  {
-    title: "잘못된 위치를 패치해 의도와 다른 동작 발생",
-    problem:
-      "점수를 변경하기 위해 기계어 패턴을 검색해 수정했지만, 점수가 아니라 타일 병합 결과 자체가 달라지는 문제가 발생했습니다.",
-    cause:
-      "같은 형태의 기계어 패턴이 여러 위치에 존재해 점수 계산 코드가 아닌 다른 연산을 수정했습니다.",
-    solution: (
-      <>
-        <p>단순 바이트 검색 대신 IDA에서 점수 계산 코드를 다시 추적했습니다.</p>
-        <CodeBlock label="C · 점수 계산식">
-          {"*score += 1 << ++array[t];"}
-        </CodeBlock>
-        <CodeBlock label="Assembly · 패치 대상 명령어">
-          {"mov eax, 1\nshl eax, cl"}
-        </CodeBlock>
-        <p>
-          해당 명령의 정확한 주소인{" "}
-          <code className="font-mono">0x100000B86</code>을 확인했습니다.
-        </p>
-      </>
-    ),
-  },
-] satisfies readonly TroubleshootingCase[];
+function getTroubleshootingCases() {
+  return [
+    {
+      title: "IDA에서 ARM64 바이너리를 열 수 없음",
+      problem:
+        "Apple Silicon Mac에서 기본으로 컴파일한 실행 파일을 IDA로 열었지만, 설치된 IDA 버전에서 ARM 프로세서를 지원하지 않아 분석할 수 없었습니다.",
+      cause: "clang이 기본적으로 ARM64 Mach-O 실행 파일을 생성하고 있었습니다.",
+      solution: (
+        <>
+          <p>분석용 바이너리를 x86-64 아키텍처로 다시 컴파일했습니다.</p>
+          <CodeBlock label="x86-64 분석용 바이너리 컴파일">
+            {"clang -arch x86_64 -O0 2048.c -o 2048_x86"}
+          </CodeBlock>
+          <p>
+            그 결과 IDA에서 정상적으로 x86-64 Assembly를 분석할 수 있었습니다.
+          </p>
+        </>
+      ),
+    },
+    {
+      title: "잘못된 위치를 패치해 의도와 다른 동작 발생",
+      problem:
+        "점수를 변경하기 위해 기계어 패턴을 검색해 수정했지만, 점수가 아니라 타일 병합 결과 자체가 달라지는 문제가 발생했습니다.",
+      cause:
+        "같은 형태의 기계어 패턴이 여러 위치에 존재해 점수 계산 코드가 아닌 다른 연산을 수정했습니다.",
+      solution: (
+        <>
+          <p>
+            단순 바이트 검색 대신 IDA에서 점수 계산 코드를 다시 추적했습니다.
+          </p>
+          <CodeBlock label="C · 점수 계산식">
+            {"*score += 1 << ++array[t];"}
+          </CodeBlock>
+          <CodeBlock label="Assembly · 패치 대상 명령어">
+            {"mov eax, 1\nshl eax, cl"}
+          </CodeBlock>
+          <p>
+            해당 명령의 정확한 주소인{" "}
+            <code className="font-mono">0x100000B86</code>을 확인했습니다.
+          </p>
+        </>
+      ),
+    },
+  ] satisfies readonly TroubleshootingCase[];
+}
 
-export function ReverseEngineeringDetails() {
+export function ReverseEngineeringDetails({ locale }: { locale: Locale }) {
   return (
     <div className="mt-16 space-y-16 sm:mt-20 sm:space-y-24">
       <AnalysisSection
@@ -75,6 +80,7 @@ export function ReverseEngineeringDetails() {
         </div>
         <div className="space-y-4">
           <ProjectScreenshot
+            locale={locale}
             src={`${imagePath}/main-functions.png`}
             width={3024}
             height={1716}
@@ -83,6 +89,7 @@ export function ReverseEngineeringDetails() {
           />
           <div className="grid items-start gap-4 sm:grid-cols-2">
             <ProjectScreenshot
+              locale={locale}
               src={`${imagePath}/input-mapping.png`}
               width={954}
               height={1122}
@@ -90,6 +97,7 @@ export function ReverseEngineeringDetails() {
               caption="W / A / S / D 입력 분기"
             />
             <ProjectScreenshot
+              locale={locale}
               src={`${imagePath}/move-left.png`}
               width={1040}
               height={402}
@@ -123,6 +131,7 @@ export function ReverseEngineeringDetails() {
         </div>
         <div id="slide-array-evidence" className="scroll-mt-24">
           <ProjectScreenshot
+            locale={locale}
             src={`${imagePath}/slide-array.png`}
             width={1310}
             height={998}
@@ -157,6 +166,7 @@ export function ReverseEngineeringDetails() {
           </p>
         </div>
         <ProjectScreenshot
+          locale={locale}
           src={`${imagePath}/score-assembly.png`}
           width={808}
           height={852}
@@ -199,6 +209,7 @@ export function ReverseEngineeringDetails() {
           </p>
         </div>
         <ProjectScreenshot
+          locale={locale}
           src={`${imagePath}/stripped-main.png`}
           width={3014}
           height={1722}
@@ -232,6 +243,7 @@ export function ReverseEngineeringDetails() {
         </div>
         <div className="space-y-4">
           <ProjectScreenshot
+            locale={locale}
             src={`${imagePath}/patch-address.png`}
             width={1052}
             height={358}
@@ -239,6 +251,7 @@ export function ReverseEngineeringDetails() {
             caption="패치 대상 주소와 원래 명령어 확인"
           />
           <ProjectScreenshot
+            locale={locale}
             src={`${imagePath}/patched-game.png`}
             width={448}
             height={472}
@@ -254,7 +267,7 @@ export function ReverseEngineeringDetails() {
         title="문제 해결 과정"
         titleClassName="text-2xl sm:text-3xl"
       >
-        <Troubleshooting cases={troubleshootingCases} />
+        <Troubleshooting cases={getTroubleshootingCases()} locale={locale} />
       </DetailSection>
 
       <section

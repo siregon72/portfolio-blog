@@ -27,7 +27,7 @@ export const skillGroups: readonly SkillGroup[] = [
     skills: [
       { name: "Ubuntu", color: "#c7441a", icon: "ubuntu" },
       { name: "Debian", color: "#a81d33", icon: "debian" },
-      { name: "Bash", color: "#3b7d1c", icon: "bash" },
+      { name: "CachyOS", color: "#0b7a75", icon: "cachyos" },
     ],
   },
   {

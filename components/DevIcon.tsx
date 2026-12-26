@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { skillGroups, type Skill } from "@/lib/data/skills";
 
 export function DevIcon() {
@@ -7,22 +6,23 @@ export function DevIcon() {
       <h2 className="font-medium tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
         기술
       </h2>
-      <div className="mt-6 grid gap-x-10 gap-y-8 lg:grid-cols-2">
+      <div className="mt-6 space-y-5 sm:space-y-4">
         {skillGroups.map((group) => (
-          <div key={group.id}>
+          <div key={group.id} className="grid gap-2 sm:grid-cols-[12rem_1fr]">
             <h3
               id={group.id}
-              className="text-base font-semibold text-zinc-900 dark:text-zinc-100"
+              className="text-sm text-zinc-500 sm:pt-1.5 dark:text-zinc-400"
             >
               {group.label}
             </h3>
-            <ul
-              className="mt-3 flex flex-wrap gap-2"
-              aria-labelledby={group.id}
-            >
+            <ul className="flex flex-wrap gap-2" aria-labelledby={group.id}>
               {group.skills.map((skill) => (
-                <li key={skill.name}>
-                  <SkillBadge skill={skill} />
+                <li
+                  key={skill.name}
+                  className="flex items-center gap-2 rounded-lg bg-zinc-100 px-3 py-1.5 text-sm font-medium text-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+                >
+                  {skill.logo && <SkillLogo logo={skill.logo} />}
+                  {skill.name}
                 </li>
               ))}
             </ul>
@@ -33,22 +33,12 @@ export function DevIcon() {
   );
 }
 
-function SkillBadge({ skill }: { skill: Skill }) {
+function SkillLogo({ logo }: { logo: NonNullable<Skill["logo"]> }) {
   return (
     <span
-      style={{ backgroundColor: skill.color }}
-      className="inline-flex h-9 items-center gap-2.5 px-3.5 text-xs font-bold tracking-[0.12em] text-white uppercase ring-1 ring-white/10 ring-inset"
-    >
-      {skill.icon && (
-        <Image
-          src={`/icons/mono/${skill.icon}.svg`}
-          alt=""
-          width={16}
-          height={16}
-          className="size-4 invert"
-        />
-      )}
-      {skill.name}
-    </span>
+      aria-hidden="true"
+      style={{ maskImage: `url(/icons/mono/${logo.file}.svg)` }}
+      className={`size-4 shrink-0 mask-contain mask-center mask-no-repeat ${logo.color}`}
+    />
   );
 }

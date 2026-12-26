@@ -72,10 +72,6 @@ const content = {
     dnsTitle: "지사용 DNS 응답",
     dnsIntro:
       "ns는 BIND 9 View로 내부와 외부에 다른 주소를 알려 줍니다. 터널을 연결한 뒤에도 지사에는 외부 주소인 210.110.10.1이 돌아와, 내부 View에 지사 네트워크를 추가했습니다. 이제 지사 PC도 www.test.com을 192.168.10.1로 받습니다.",
-    dnsAlt:
-      "Client2의 nslookup에서 www.test.com 응답 주소가 210.110.10.1에서 192.168.10.1로 바뀐 화면",
-    dnsCaption:
-      "Client2의 조회 결과 · 변경 전 210.110.10.1, 변경 후 192.168.10.1",
     encryptionTitle: "암호화 확인",
     encryptionIntro: (
       <>
@@ -89,9 +85,6 @@ const content = {
     espAlt:
       "R2의 tcpdump에서 SPI cb06b5ff와 c0650b40인 ESP 패킷이 양방향으로 오가는 화면",
     espCaption: "R2에서 캡처한 ESP 패킷",
-    icmpAlt:
-      "R2에서 ICMP만 캡처한 tcpdump 결과에 0 packets captured가 표시된 화면",
-    icmpCaption: "R2의 ICMP 캡처 결과 · 0건",
     troubleshootingTitle: "문제 해결 과정",
     nat: {
       title: "터널은 연결됐지만 핑이 가지 않는 문제",
@@ -103,9 +96,6 @@ const content = {
           응답했습니다.
         </>
       ),
-      pingAlt:
-        "Client2에서 192.168.10.1로 보낸 핑 네 번에 R2가 Destination Net Unreachable을 반환한 화면",
-      pingCaption: "R2(210.110.20.254)가 돌려보낸 응답",
       cause: (
         <>
           R3의 <code className="font-mono">SNAT</code> 규칙이 출발지 주소를
@@ -185,9 +175,6 @@ const content = {
     dnsTitle: "DNS responses for the branch",
     dnsIntro:
       "The ns server uses BIND 9 views to return different addresses to internal and external clients. Even after the tunnel was connected, the branch still received the external address, 210.110.10.1, so I added the branch network to the internal view. The branch PC now resolves www.test.com to 192.168.10.1.",
-    dnsAlt:
-      "Client2 nslookup results for www.test.com changing from 210.110.10.1 to 192.168.10.1",
-    dnsCaption: "Client2 lookup · Before: 210.110.10.1, after: 192.168.10.1",
     encryptionTitle: "Verifying encryption",
     encryptionIntro: (
       <>
@@ -202,8 +189,6 @@ const content = {
     espAlt:
       "R2 tcpdump capture showing ESP packets in both directions with SPIs cb06b5ff and c0650b40",
     espCaption: "ESP packets captured on R2",
-    icmpAlt: "R2 tcpdump capture filtered to ICMP showing 0 packets captured",
-    icmpCaption: "R2 ICMP capture · 0 packets",
     troubleshootingTitle: "Problems and solutions",
     nat: {
       title: "The tunnel was connected, but pings did not get through",
@@ -215,9 +200,6 @@ const content = {
           Client2 pinged the HQ server.
         </>
       ),
-      pingAlt:
-        "R2 returning Destination Net Unreachable for all four pings from Client2 to 192.168.10.1",
-      pingCaption: "Reply from R2 (210.110.20.254)",
       cause: (
         <>
           R3&apos;s <code className="font-mono">SNAT</code> rule first changed
@@ -262,19 +244,7 @@ function getTroubleshootingCases(locale: Locale) {
   return [
     {
       title: t.nat.title,
-      problem: (
-        <>
-          <p>{t.nat.problem}</p>
-          <ProjectScreenshot
-            locale={locale}
-            src={`${imagePath}/ping-unreachable.png`}
-            width={716}
-            height={162}
-            alt={t.nat.pingAlt}
-            caption={t.nat.pingCaption}
-          />
-        </>
-      ),
+      problem: t.nat.problem,
       cause: t.nat.cause,
       solution: (
         <>
@@ -404,15 +374,9 @@ export function HqBranchVpnDetails({ locale }: { locale: Locale }) {
       </AnalysisSection>
 
       <AnalysisSection id="branch-dns" number="04" title={t.dnsTitle}>
-        <p className={paragraphStyle}>{t.dnsIntro}</p>
-        <ProjectScreenshot
-          locale={locale}
-          src={`${imagePath}/dns-view.png`}
-          width={716}
-          height={270}
-          alt={t.dnsAlt}
-          caption={t.dnsCaption}
-        />
+        <p className={`${paragraphStyle} max-w-3xl lg:col-span-2`}>
+          {t.dnsIntro}
+        </p>
       </AnalysisSection>
 
       <AnalysisSection
@@ -421,24 +385,14 @@ export function HqBranchVpnDetails({ locale }: { locale: Locale }) {
         title={t.encryptionTitle}
       >
         <p className={paragraphStyle}>{t.encryptionIntro}</p>
-        <div className="min-w-0 space-y-4">
-          <ProjectScreenshot
-            locale={locale}
-            src={`${imagePath}/isp-esp.png`}
-            width={1648}
-            height={496}
-            alt={t.espAlt}
-            caption={t.espCaption}
-          />
-          <ProjectScreenshot
-            locale={locale}
-            src={`${imagePath}/isp-icmp.png`}
-            width={1400}
-            height={252}
-            alt={t.icmpAlt}
-            caption={t.icmpCaption}
-          />
-        </div>
+        <ProjectScreenshot
+          locale={locale}
+          src={`${imagePath}/isp-esp.png`}
+          width={1648}
+          height={496}
+          alt={t.espAlt}
+          caption={t.espCaption}
+        />
       </AnalysisSection>
 
       <DetailSection

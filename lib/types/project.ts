@@ -25,7 +25,6 @@ export type Project = {
   readonly imageUnoptimized?: boolean;
   readonly imageAspectRatio?: number;
   readonly caseStudy?: "2048-reverse-engineering" | "hq-branch-vpn";
-  readonly contributions: readonly string[];
   readonly troubleshooting: readonly ProjectTroubleshooting[];
 };
 
@@ -38,7 +37,6 @@ export type ProjectTranslation = Pick<
   | "year"
   | "status"
   | "imageAlt"
-  | "contributions"
   | "troubleshooting"
 > &
   Partial<Pick<Project, "image">>;

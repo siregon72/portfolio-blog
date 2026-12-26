@@ -9,7 +9,7 @@ export const projects: readonly Project[] = [
     summary:
       "Windows, macOS, Linux에서 Apple Music을 듣고 재생에 맞춰 가사를 볼 수 있는 오픈 소스 데스크톱 앱입니다.",
     description:
-      "Sonnely는 Windows, macOS, Linux에서 사용할 수 있는 오픈 소스 Apple Music 클라이언트입니다. 홈에서 추천 음악을 탐색하고, 재생 화면에서 곡의 진행에 맞춰 가사를 따라갈 수 있습니다.",
+      "Sonnely는 Windows, macOS, Linux에서 사용할 수 있는 오픈 소스 Apple Music 클라이언트입니다. Next.js와 MusicKit JS로 웹 플레이어를 만들고, Windows와 macOS에서는 Tauri와 Rust로 감싸 데스크톱 앱으로 배포합니다.",
     year: "2026.12.05 ~ 현재",
     status: "개발 중",
     openSource: {
@@ -30,11 +30,6 @@ export const projects: readonly Project[] = [
     imageAlt: "어두운 배경 위의 Sonnely 로고",
     imageAspectRatio: 2400 / 1260,
     imageUnoptimized: true,
-    contributions: [
-      "Next.js로 웹 플레이어를 만들고 MusicKit JS로 Apple Music 로그인과 음악 재생을 구현했습니다.",
-      "Windows와 macOS에서는 Tauri와 Rust로 웹 플레이어를 감싸고 자동 업데이트를 구현했습니다. Linux에서는 보호된 음원을 재생할 수 있도록 Chromium 기반 브라우저의 앱 창에서 플레이어를 엽니다.",
-      "Media Session API를 연동해 잠금 화면과 키보드의 미디어 키로 재생을 제어할 수 있도록 했습니다.",
-    ],
     troubleshooting: [
       {
         title: "Electron에서 Tauri로 전환해 설치 용량 줄이기",
@@ -98,7 +93,6 @@ export const projects: readonly Project[] = [
       "본사와 지사 네트워크를 IPsec 터널로 연결하고, 방화벽과 DNS까지 맞춰 지사 PC가 본사 서버를 내부 주소로 쓰도록 구축했습니다.",
     description:
       "VMware에 Debian 가상 머신 7대로 본사, 지사, 인터넷 구간을 만들고 두 지점을 IPsec 터널로 직접 연결해 본 개인 프로젝트입니다. 암호 방식은 AES-256-GCM으로 정하고, 터널에서 복호화된 통신을 구분하는 방화벽 규칙을 넣었습니다. 인터넷 구간에서 패킷을 캡처해 본사와 지사 사이의 통신이 암호화되는 것도 확인했습니다.",
-    contributions: [],
     troubleshooting: [],
   },
   {
@@ -109,20 +103,13 @@ export const projects: readonly Project[] = [
     summary:
       "내 사진과 원하는 옷으로 착용 모습을 미리 확인하고, 옷장 관리와 AI 상담으로 코디를 탐색하는 Flutter 기반 앱입니다.",
     description:
-      "FitAI는 전신 사진과 의류 이미지를 활용해 착용 모습을 미리 확인할 수 있는 AI 가상 피팅 앱입니다. 홈, 옷장, 가상 피팅, AI 채팅, 마이페이지로 화면을 구성하고, 옷장에 등록한 아이템을 선택해 피팅하거나 생성 결과를 저장할 수 있도록 구현했습니다. Gemini로 피팅 이미지를 생성하고 인물 유지와 의류 적용 여부를 검증하며, OpenAI API를 활용해 이전 대화를 참고하는 패션 스타일링 상담을 제공합니다.",
+      "FitAI는 전신 사진과 의류 이미지를 활용해 착용 모습을 미리 확인할 수 있는 AI 가상 피팅 앱입니다. 홈, 옷장, 가상 피팅, AI 채팅, 마이페이지로 화면을 구성하고, 옷장에 등록한 아이템을 선택해 피팅하거나 생성 결과를 저장할 수 있도록 구현했습니다. Gemini로 피팅 이미지를 생성하고 인물 유지와 의류 적용 여부를 검증하며, OpenAI API를 활용해 이전 대화를 참고하는 패션 스타일링 상담을 제공합니다. AI API 호출과 비밀 키는 앱이 아닌 Supabase Edge Functions에서 관리합니다.",
     year: "2026",
     status: "개발·개선 중",
     technologies: ["Flutter", "Dart", "TypeScript", "Gemini API", "OpenAI API"],
     image: "/projects/fitai.png",
     imageAlt: "FitAI 로고와 AI 가상 피팅 앱의 모바일 화면 목업",
     imageAspectRatio: 1920 / 1080,
-    contributions: [
-      "Flutter로 주요 화면과 이미지 선택 흐름을 구현하고, 화면을 이동해도 피팅 선택 상태가 유지되도록 관리했습니다.",
-      "전신 사진과 최대 두 개의 의류 이미지를 활용한 가상 피팅을 구현하고, 생성 결과를 검증한 뒤 필요한 경우 다시 생성하도록 구성했습니다.",
-      "Supabase Edge Functions에서 AI API 호출과 비밀 키를 관리하도록 앱과 서버의 역할을 분리했습니다.",
-      "옷장 데이터와 피팅 결과를 기기에 저장하고, 앱을 다시 실행해도 복원할 수 있도록 구현했습니다.",
-      "완료된 질문과 답변을 다음 요청에 전달해 상담 맥락을 유지하고, 실패한 요청을 중복 없이 재시도하도록 구성했습니다.",
-    ],
     troubleshooting: [
       {
         title: "원본 사진 그대로 반환 차단",
@@ -158,7 +145,6 @@ export const projects: readonly Project[] = [
     image: "/projects/2048-reverse-engineering/patched-game.png",
     imageAlt: "바이너리 패치 후 실행한 2048 게임 화면",
     caseStudy: "2048-reverse-engineering",
-    contributions: [],
     troubleshooting: [],
   },
   {
@@ -168,7 +154,7 @@ export const projects: readonly Project[] = [
     summary:
       "음악 탐색부터 재생까지 자연스럽게 이어지는 경험을 제공하는 반응형 음악 플레이어입니다.",
     description:
-      "SoundMotion은 음악 탐색부터 재생까지 자연스럽게 이어지는 경험을 제공하는 음악 플레이어입니다. 앨범 아트와 음악 정보를 중심으로 콘텐츠에 몰입할 수 있도록 구성하고, 다양한 화면에서 편안하게 사용할 수 있는 반응형 인터페이스와 다크 테마를 적용했습니다.",
+      "SoundMotion은 음악 탐색부터 재생까지 자연스럽게 이어지는 경험을 제공하는 음악 플레이어입니다. 앨범 아트와 음악 정보를 중심으로 콘텐츠에 몰입할 수 있도록 구성하고, 다양한 화면에서 편안하게 사용할 수 있는 반응형 인터페이스와 다크 테마를 적용했습니다. 음악 플레이어는 Canvas를 활용해 구현했습니다.",
     year: "2026",
     status: "개발 종료",
     technologies: [
@@ -181,11 +167,6 @@ export const projects: readonly Project[] = [
     ],
     image: "/projects/soundmotion-player.png",
     imageAlt: "SoundMotion 음악 비주얼라이저 프로젝트 화면",
-    contributions: [
-      "서비스의 주요 기능과 화면 구성을 정의하고, 음악 탐색부터 재생까지 이어지는 전체 프로젝트 구조를 설계했습니다.",
-      "사용자 흐름을 고려한 반응형 웹 UI/UX를 설계·구현해 다양한 화면 크기에서도 일관된 사용 경험을 제공했습니다.",
-      "Canvas를 활용한 음악 플레이어를 구현하고, 재생 상태와 화면 정보가 일치하도록 관리했습니다.",
-    ],
     troubleshooting: [
       {
         title: "Canvas 값 업데이트로 인한 잦은 재렌더링",

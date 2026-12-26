@@ -8,15 +8,10 @@ export const projectTranslations: Readonly<Record<string, ProjectTranslation>> =
       summary:
         "An open source desktop app for listening to Apple Music on Windows, macOS and Linux, with lyrics that follow the song.",
       description:
-        "Sonnely is an open source Apple Music client for Windows, macOS and Linux. You can browse recommendations on the home screen and follow the lyrics in time with the song on the playback screen.",
+        "Sonnely is an open source Apple Music client for Windows, macOS and Linux. I built the web player with Next.js and MusicKit JS, and it ships as a desktop app on Windows and macOS wrapped with Tauri and Rust.",
       year: "2026.12.05 – present",
       status: "In development",
       imageAlt: "Sonnely logo on a dark background",
-      contributions: [
-        "Built the web player with Next.js and used MusicKit JS for Apple Music sign-in and playback.",
-        "Wrapped the web player with Tauri and Rust on Windows and macOS and added automatic updates. On Linux, the player opens in an app window of a Chromium-based browser so that protected audio can play.",
-        "Connected the Media Session API so that playback can be controlled from the lock screen and with keyboard media keys.",
-      ],
       troubleshooting: [
         {
           title: "Cutting the install size by moving from Electron to Tauri",
@@ -77,7 +72,6 @@ export const projectTranslations: Readonly<Record<string, ProjectTranslation>> =
       image: "/projects/hq-branch-vpn/topology-en.png",
       imageAlt:
         "Network diagram with R1 at headquarters and R3 at the branch connected by an IPsec tunnel",
-      contributions: [],
       troubleshooting: [],
     },
     fitai: {
@@ -86,17 +80,10 @@ export const projectTranslations: Readonly<Record<string, ProjectTranslation>> =
       summary:
         "A Flutter app that previews how clothes look on you from your own photo, and helps you explore outfits with a wardrobe and an AI stylist.",
       description:
-        "FitAI is an AI virtual fitting app that uses a full-body photo and clothing images to preview how an outfit looks. It has home, wardrobe, virtual fitting, AI chat and profile screens. You can pick items saved in your wardrobe for a fitting and save the results. Gemini generates the fitting images, which are then checked to confirm that the person is preserved and the clothes were applied. The OpenAI API powers a fashion styling chat that takes earlier messages into account.",
+        "FitAI is an AI virtual fitting app that uses a full-body photo and clothing images to preview how an outfit looks. It has home, wardrobe, virtual fitting, AI chat and profile screens. You can pick items saved in your wardrobe for a fitting and save the results. Gemini generates the fitting images, which are then checked to confirm that the person is preserved and the clothes were applied. The OpenAI API powers a fashion styling chat that takes earlier messages into account. AI API calls and secret keys are handled in Supabase Edge Functions, not in the app.",
       year: "2026",
       status: "In development",
       imageAlt: "FitAI logo with phone mockups of the AI virtual fitting app",
-      contributions: [
-        "Built the main screens and the image selection flow in Flutter, and kept the fitting selection when moving between screens.",
-        "Implemented virtual fitting with a full-body photo and up to two clothing images, checking each result and generating it again when needed.",
-        "Separated the app from the server so that AI API calls and secret keys are handled in Supabase Edge Functions.",
-        "Stored wardrobe data and fitting results on the device so that they are restored when the app is opened again.",
-        "Sent completed questions and answers with each new request to keep the context of the chat, and made failed requests retry without creating duplicates.",
-      ],
       troubleshooting: [
         {
           title: "Blocking results that return the original photo",
@@ -128,7 +115,6 @@ export const projectTranslations: Readonly<Record<string, ProjectTranslation>> =
       year: "2026",
       status: "Analyzed and patched",
       imageAlt: "The 2048 game running after the binary patch",
-      contributions: [],
       troubleshooting: [],
     },
     soundmotion: {
@@ -137,15 +123,10 @@ export const projectTranslations: Readonly<Record<string, ProjectTranslation>> =
       summary:
         "A responsive music player that moves naturally from finding music to playing it.",
       description:
-        "SoundMotion is a music player that moves naturally from finding music to playing it. The layout centers on album art and track information to keep the focus on the music, with a dark theme and a responsive interface that is comfortable on any screen.",
+        "SoundMotion is a music player that moves naturally from finding music to playing it. The layout centers on album art and track information to keep the focus on the music, with a dark theme and a responsive interface that is comfortable on any screen. The music player is built with Canvas.",
       year: "2026",
       status: "Development ended",
       imageAlt: "SoundMotion music visualizer screen",
-      contributions: [
-        "Defined the main features and screens, and designed the overall project structure from finding music to playing it.",
-        "Designed and built a responsive web UI around the user flow, so that it works consistently across screen sizes.",
-        "Built the music player with Canvas and kept the playback state and the on-screen information in sync.",
-      ],
       troubleshooting: [
         {
           title: "Frequent re-renders caused by Canvas updates",

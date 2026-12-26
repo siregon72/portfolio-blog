@@ -22,11 +22,11 @@ export function ProjectDetails({
     return <ReverseEngineeringDetails locale={locale} />;
   }
 
-  const { contributions, troubleshooting } = project;
+  const { troubleshooting } = project;
   const t = getMessages(locale);
   const isFitAI = project.slug === "fitai";
 
-  if (!isFitAI && !contributions.length && !troubleshooting.length) {
+  if (!isFitAI && !troubleshooting.length) {
     return null;
   }
 
@@ -34,16 +34,6 @@ export function ProjectDetails({
     <div className="mt-20 space-y-24">
       {project.slug === "sonnely" && <SonnelyOverview locale={locale} />}
       {isFitAI && <FitAIOverview locale={locale} />}
-
-      {contributions.length > 0 && (
-        <DetailSection
-          id="contribution-heading"
-          label="What I did"
-          title={t.contributions}
-        >
-          <DetailList items={contributions} />
-        </DetailSection>
-      )}
 
       {troubleshooting.length > 0 && (
         <DetailSection
@@ -55,15 +45,5 @@ export function ProjectDetails({
         </DetailSection>
       )}
     </div>
-  );
-}
-
-function DetailList({ items }: { items: readonly string[] }) {
-  return (
-    <ul className="mt-8 list-disc space-y-4 pl-5 leading-7 text-zinc-700 marker:text-zinc-500 dark:text-zinc-300 dark:marker:text-zinc-400">
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
   );
 }

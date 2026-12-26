@@ -44,15 +44,15 @@ export default function ProfileSection({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="flex items-center gap-4 rounded-3xl sm:gap-5 border border-zinc-200 p-4 lg:w-60 lg:flex-col lg:items-stretch lg:gap-4 dark:border-zinc-800">
-        <div className="relative aspect-3/4 w-28 shrink-0 overflow-hidden rounded-2xl bg-zinc-100 sm:w-36 lg:w-full dark:bg-zinc-900">
+      <div className="flex items-center gap-4 rounded-3xl sm:gap-5 border border-zinc-200 p-4 lg:w-76 lg:flex-col lg:items-stretch lg:gap-4 dark:border-zinc-800">
+        <div className="relative aspect-3/4 w-28 shrink-0 overflow-hidden rounded-2xl bg-zinc-100 sm:w-36 lg:aspect-square lg:w-full dark:bg-zinc-900">
           <Image
             src="/profile/profile.jpg"
             alt={t.profilePhoto}
             fill
-            sizes="(min-width: 1024px) 208px, (min-width: 640px) 144px, 112px"
+            sizes="(min-width: 1024px) 272px, (min-width: 640px) 144px, 112px"
             preload
-            className="object-cover"
+            className="object-cover object-[50%_70%]"
           />
         </div>
         <div className="min-w-0">

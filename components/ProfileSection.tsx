@@ -10,13 +10,13 @@ export default function ProfileSection({ locale }: { locale: Locale }) {
 
   return (
     <section className="border-b border-zinc-200 pb-12 dark:border-zinc-800">
-      <div className="grid items-center gap-8 sm:grid-cols-[10rem_minmax(0,1fr)]">
-        <div className="relative aspect-3/4 w-32 overflow-hidden rounded-2xl border border-zinc-200 bg-linear-to-br from-zinc-100 to-zinc-200 shadow-sm sm:w-40 dark:border-zinc-700 dark:from-zinc-800 dark:to-zinc-900">
+      <div className="grid items-center gap-8 sm:grid-cols-[auto_minmax(0,1fr)]">
+        <div className="relative aspect-3/4 w-40 overflow-hidden rounded-2xl border border-zinc-200 bg-linear-to-br from-zinc-100 to-zinc-200 shadow-sm md:w-48 dark:border-zinc-700 dark:from-zinc-800 dark:to-zinc-900">
           <Image
-            src="/profile/devprofile.jpeg"
+            src="/profile/profile.jpg"
             alt={t.profilePhoto}
             fill
-            sizes="(min-width: 640px) 160px, 128px"
+            sizes="(min-width: 768px) 192px, 160px"
             preload
             className="object-cover"
           />

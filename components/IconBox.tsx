@@ -3,7 +3,7 @@ import type { LucideIcon } from "lucide-react";
 
 export function IconBox({ icon: Icon }: { icon: LucideIcon | string }) {
   return (
-    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
+    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700 dark:bg-primary/15 dark:text-primary">
       {typeof Icon === "string" ? (
         <Image
           src={Icon}

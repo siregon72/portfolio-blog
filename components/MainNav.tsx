@@ -25,7 +25,7 @@ export function MainNav({ locale }: { locale: Locale }) {
             className={cn(
               "rounded-lg px-2 py-1.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring max-[359px]:px-1 max-[359px]:text-[13px] sm:px-3",
               isCurrent
-                ? "bg-zinc-100 text-zinc-950 dark:bg-zinc-800 dark:text-zinc-50"
+                ? "bg-zinc-100 text-zinc-950 dark:bg-primary/15 dark:text-primary"
                 : "text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50",
             )}
           >

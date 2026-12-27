@@ -7,9 +7,9 @@ import { email, profileLinks } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 const cardStyle =
-  "flex h-full items-center gap-4 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800";
+  "flex h-full items-center gap-4 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800 dark:bg-card";
 const linkStyle =
-  "group transition-colors hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:hover:bg-zinc-900/60";
+  "group transition-colors hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:hover:bg-zinc-900";
 
 export function ContactPage({ locale }: { locale: Locale }) {
   const t = getMessages(locale);

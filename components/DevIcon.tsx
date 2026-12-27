@@ -29,7 +29,7 @@ export function DevIcon({ locale }: { locale: Locale }) {
         {skillGroups.map((group) => (
           <div
             key={group.id}
-            className="rounded-2xl border border-zinc-200 p-5 sm:last:odd:col-span-2 dark:border-zinc-800"
+            className="rounded-2xl border border-zinc-200 p-5 sm:last:odd:col-span-2 dark:border-zinc-800 dark:bg-card"
           >
             <div className="flex items-center gap-3">
               <IconBox icon={groupIcons[group.id]} />

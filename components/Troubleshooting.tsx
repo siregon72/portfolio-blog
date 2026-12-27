@@ -23,7 +23,7 @@ export function Troubleshooting({
       {cases.map((item, index) => (
         <article
           key={item.title}
-          className="rounded-3xl border border-zinc-200 p-6 sm:p-8 dark:border-zinc-800"
+          className="rounded-3xl border border-zinc-200 p-6 sm:p-8 dark:border-zinc-800 dark:bg-card"
         >
           <div className="flex items-start gap-4">
             <span className="font-mono text-sm text-zinc-400 dark:text-zinc-600">

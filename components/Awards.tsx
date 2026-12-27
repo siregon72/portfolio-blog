@@ -14,7 +14,7 @@ export function Awards({ locale }: { locale: Locale }) {
         {awards.map(({ event, award, year, category }) => (
           <li
             key={event.ko}
-            className="flex gap-3 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800"
+            className="flex gap-3 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800 dark:bg-card"
           >
             <IconBox icon={Trophy} />
             <div className="min-w-0">

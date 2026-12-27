@@ -15,7 +15,7 @@ export function ProjectCard({
     <li>
       <Link
         href={localePath(locale, `/projects/${project.slug}`)}
-        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200 outline-none transition-colors hover:border-zinc-400 focus-visible:ring-2 focus-visible:ring-ring dark:border-zinc-800 dark:hover:border-zinc-600"
+        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200 outline-none transition-colors hover:border-zinc-400 focus-visible:ring-2 focus-visible:ring-ring dark:border-zinc-800 dark:bg-card dark:hover:border-zinc-600"
       >
         <ProjectVisual
           image={project.image}

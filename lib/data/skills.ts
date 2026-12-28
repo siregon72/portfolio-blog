@@ -17,6 +17,7 @@ export const skillGroups: {
     label: "Network & Security",
     skills: [
       { name: "nftables" },
+      { name: "Suricata" },
       { name: "IPsec" },
       { name: "BIND 9" },
       { name: "DHCP" },

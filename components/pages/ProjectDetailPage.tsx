@@ -43,7 +43,7 @@ export function ProjectDetailPage({
           </div>
           <h1
             className={cn(
-              "mt-5 font-semibold tracking-[-0.055em] text-zinc-950 dark:text-zinc-50",
+              "mt-5 font-semibold tracking-[-0.055em] break-keep text-zinc-950 dark:text-zinc-50",
               project.caseStudy
                 ? "text-3xl leading-tight sm:text-5xl lg:text-6xl"
                 : "text-5xl sm:text-7xl",

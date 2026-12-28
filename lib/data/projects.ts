@@ -19,6 +19,24 @@ export const projects: readonly Project[] = [
       "VMware에 Debian 가상 머신 7대로 본사, 지사, 인터넷 구간을 만들고 두 지점을 IPsec 터널로 직접 연결해 본 개인 프로젝트입니다. 암호 방식은 AES-256-GCM으로 정하고, 터널에서 복호화된 통신을 구분하는 방화벽 규칙을 넣었습니다. 인터넷 구간에서 패킷을 캡처해 본사와 지사 사이의 통신이 암호화되는 것도 확인했습니다.",
   },
   {
+    slug: "intrusion-detection",
+    featured: true,
+    caseStudy: "intrusion-detection",
+    title: "Suricata 침입 탐지와 차단",
+    englishTitle: "Intrusion Detection Lab",
+    year: "2026.12",
+    status: "구축·검증 완료",
+    technologies: ["Linux", "Suricata", "nftables", "Bash", "Nmap", "VMware"],
+    image: "/projects/intrusion-detection/topology.png",
+    imageAspectRatio: 1920 / 1080,
+    imageAlt:
+      "외부의 attacker가 보낸 공격을 fw의 Suricata가 탐지하고 nftables가 막는 구성도",
+    summary:
+      "방화벽에 Suricata를 올려 포트 스캔, 웹 공격, 접속 몰아치기를 탐지하고, 공격한 주소를 nftables로 자동 차단하도록 구축했습니다.",
+    description:
+      "VMware에 Debian 가상 머신 3대로 외부, 방화벽, 웹 서버를 만들고 직접 공격하며 탐지하고 막아 본 개인 프로젝트입니다. Suricata가 공격을 찾으면 스크립트가 공격한 주소를 nftables 차단 목록에 10분 동안 넣습니다. 같은 공격을 차단 전후로 다시 보내 비교하고, 정상 접속은 그대로 되는지도 확인했습니다.",
+  },
+  {
     slug: "sonnely",
     featured: true,
     title: "Sonnely",

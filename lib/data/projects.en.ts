@@ -25,6 +25,18 @@ export const projectTranslations: Readonly<Record<string, ProjectTranslation>> =
       imageAlt:
         "Network diagram with R1 at headquarters and R3 at the branch connected by an IPsec tunnel",
     },
+    "intrusion-detection": {
+      title: "Intrusion Detection and Blocking with Suricata",
+      englishTitle: "Intrusion Detection Lab",
+      summary:
+        "Set up Suricata on a firewall to detect port scans, web attacks and HTTP floods, and to block the attacking address automatically with nftables.",
+      description:
+        "A personal project in which I used three Debian virtual machines on VMware as an external PC, a firewall and a web server, then attacked, detected and blocked the traffic myself. When Suricata finds an attack, a script adds the source address to an nftables block list for 10 minutes. I sent the same attacks before and after blocking to compare the results, and checked that normal access still worked.",
+      year: "2026.12",
+      status: "Built and verified",
+      imageAlt:
+        "Diagram in which Suricata on fw detects attacks from the external attacker and nftables blocks them",
+    },
     fitai: {
       title: "FitAI",
       englishTitle: "AI Virtual Fitting & Styling",

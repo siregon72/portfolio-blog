@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/Reveal";
 import type { ReactNode } from "react";
 
 export function AnalysisSection({
@@ -12,7 +13,7 @@ export function AnalysisSection({
   children: ReactNode;
 }) {
   return (
-    <section aria-labelledby={`${id}-heading`}>
+    <Reveal as="section" aria-labelledby={`${id}-heading`}>
       <p className="font-mono text-xs tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
         {number}
       </p>
@@ -25,7 +26,7 @@ export function AnalysisSection({
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
         {children}
       </div>
-    </section>
+    </Reveal>
   );
 }
 

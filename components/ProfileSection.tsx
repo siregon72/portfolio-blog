@@ -12,7 +12,7 @@ export default function ProfileSection({ locale }: { locale: Locale }) {
 
   return (
     <section className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
-      <div className="min-w-0">
+      <div className="rise min-w-0">
         <p className="text-lg font-medium text-zinc-500 sm:text-xl dark:text-zinc-400">
           {t.greeting}
         </p>
@@ -24,14 +24,17 @@ export default function ProfileSection({ locale }: { locale: Locale }) {
         </p>
         <Link
           href={localePath(locale, "/projects")}
-          className={cn(buttonVariants(), "mt-9 h-11 gap-2 rounded-xl px-5")}
+          className={cn(
+            buttonVariants(),
+            "mt-9 h-11 gap-2 rounded-xl px-5 [&_svg]:transition-[translate] [&_svg]:duration-300 motion-safe:hover:[&_svg]:translate-x-1",
+          )}
         >
           {t.viewProjects}
           <ArrowRight aria-hidden="true" />
         </Link>
       </div>
 
-      <div className="flex items-center gap-4 rounded-3xl sm:gap-5 border border-zinc-200 p-4 lg:w-76 lg:flex-col lg:items-stretch lg:gap-4 dark:border-zinc-800 dark:bg-card">
+      <div className="rise [--delay:150ms] flex items-center gap-4 rounded-3xl sm:gap-5 border border-zinc-200 p-4 lg:w-76 lg:flex-col lg:items-stretch lg:gap-4 dark:border-zinc-800 dark:bg-card">
         <div className="relative aspect-3/4 w-28 shrink-0 overflow-hidden rounded-2xl bg-zinc-100 sm:w-36 lg:aspect-square lg:w-full dark:bg-zinc-900">
           <Image
             src="/profile/profile.jpg"

@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/Reveal";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +18,7 @@ export function DetailSection({
   titleClassName,
 }: DetailSectionProps) {
   return (
-    <section aria-labelledby={id}>
+    <Reveal as="section" aria-labelledby={id}>
       <p className="text-xs font-medium tracking-[0.18em] text-zinc-500 uppercase dark:text-zinc-400">
         {label}
       </p>
@@ -31,6 +32,6 @@ export function DetailSection({
         {title}
       </h2>
       {children}
-    </section>
+    </Reveal>
   );
 }

@@ -31,7 +31,7 @@ export function ProjectDetailPage({
         {getMessages(locale).allProjects}
       </Link>
 
-      <header className="mt-12 grid gap-8 sm:grid-cols-[1fr_0.45fr] sm:items-end">
+      <header className="rise mt-12 grid gap-8 sm:grid-cols-[1fr_0.45fr] sm:items-end">
         <div>
           <div className="flex items-center gap-3 text-sm text-zinc-500 dark:text-zinc-400">
             <span>{project.englishTitle}</span>
@@ -101,7 +101,7 @@ export function ProjectDetailPage({
           unoptimized={project.imageUnoptimized}
           aspectRatio={project.imageAspectRatio}
           className={cn(
-            "mt-12 sm:mt-16",
+            "rise mt-12 [--delay:120ms] sm:mt-16",
             project.imageAspectRatio
               ? "rounded-xl"
               : "rounded-[2rem] sm:rounded-[2.5rem]",

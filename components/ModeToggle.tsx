@@ -2,10 +2,25 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
+import { flushSync } from "react-dom";
 import { Button } from "@/components/ui/button";
 
 export function ModeToggle({ label }: { label: string }) {
   const { resolvedTheme, setTheme } = useTheme();
+
+  function toggleTheme() {
+    const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
+
+    if (
+      !document.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setTheme(nextTheme);
+      return;
+    }
+
+    document.startViewTransition(() => flushSync(() => setTheme(nextTheme)));
+  }
 
   return (
     <Button
@@ -13,7 +28,7 @@ export function ModeToggle({ label }: { label: string }) {
       variant="outline"
       size="icon"
       className="relative"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      onClick={toggleTheme}
       aria-label={label}
     >
       <Sun

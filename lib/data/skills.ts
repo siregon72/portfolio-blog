@@ -36,7 +36,7 @@ export const skillGroups: {
       { name: "Ubuntu", logo: { file: "ubuntu", color: "bg-[#e95420]" } },
       {
         name: "Kali",
-        logo: { file: "kali", color: "bg-[#557c94] dark:bg-[#7fb0cc]" },
+        logo: { file: "kali", color: "bg-current", size: "size-5" },
       },
     ],
   },

@@ -1,4 +1,5 @@
 import { Trophy } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 import { IconBox } from "@/components/IconBox";
 import { SectionHeading } from "@/components/SectionHeading";
 import { awardCategories, awards } from "@/lib/data/awards";
@@ -11,9 +12,11 @@ export function Awards({ locale }: { locale: Locale }) {
     <section>
       <SectionHeading title={t.awards} description={t.awardsIntro} />
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-        {awards.map(({ event, award, year, category }) => (
-          <li
+        {awards.map(({ event, award, year, category }, index) => (
+          <Reveal
+            as="li"
             key={event.ko}
+            delay={(index % 2) * 100}
             className="flex gap-3 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800 dark:bg-card"
           >
             <IconBox icon={Trophy} />
@@ -31,7 +34,7 @@ export function Awards({ locale }: { locale: Locale }) {
                 }
               </p>
             </div>
-          </li>
+          </Reveal>
         ))}
       </ul>
     </section>

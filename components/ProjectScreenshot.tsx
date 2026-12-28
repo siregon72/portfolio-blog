@@ -50,19 +50,20 @@ export function ProjectScreenshot({
                 ? "(min-width: 1152px) 1072px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)"
                 : "(min-width: 1024px) 600px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)"
             }
-            className={
+            className={cn(
+              "transition-[scale] duration-500 ease-out motion-safe:group-hover:scale-[1.02]",
               fullWidth
                 ? "object-cover"
-                : "h-auto max-h-96 w-auto max-w-full object-contain"
-            }
+                : "h-auto max-h-96 w-auto max-w-full object-contain",
+            )}
           />
           <span className="absolute right-2 bottom-2 flex size-8 items-center justify-center rounded-lg bg-zinc-950/80 text-white">
             <Expand aria-hidden="true" className="size-4" />
           </span>
         </Dialog.Trigger>
         <Dialog.Portal>
-          <Dialog.Backdrop className="fixed inset-0 z-70 bg-black/75" />
-          <Dialog.Popup className="fixed top-1/2 left-1/2 z-80 flex max-h-[calc(100dvh-2rem)] w-[calc(100%_-_2rem)] max-w-7xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-zinc-200 bg-background shadow-xl outline-none dark:border-zinc-800">
+          <Dialog.Backdrop className="fixed inset-0 z-70 bg-black/75 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
+          <Dialog.Popup className="fixed top-1/2 left-1/2 z-80 flex max-h-[calc(100dvh-2rem)] w-[calc(100%_-_2rem)] max-w-7xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-zinc-200 bg-background shadow-xl outline-none transition-[opacity,scale] duration-200 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:data-ending-style:scale-95 motion-safe:data-starting-style:scale-95 dark:border-zinc-800">
             <div className="flex shrink-0 items-center justify-between gap-4 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
               <Dialog.Title className="text-sm font-medium">
                 {caption}

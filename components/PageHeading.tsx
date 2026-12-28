@@ -6,7 +6,7 @@ export function PageHeading({
   description: string;
 }) {
   return (
-    <div>
+    <div className="rise">
       <h1 className="text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl dark:text-zinc-50">
         {title}
       </h1>

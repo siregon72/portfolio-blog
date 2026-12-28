@@ -6,6 +6,7 @@ import {
   Terminal,
   type LucideIcon,
 } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 import { IconBox } from "@/components/IconBox";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getMessages, type Locale } from "@/lib/i18n";
@@ -26,9 +27,10 @@ export function DevIcon({ locale }: { locale: Locale }) {
     <section>
       <SectionHeading title={t.skills} description={t.skillsIntro} />
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        {skillGroups.map((group) => (
-          <div
+        {skillGroups.map((group, index) => (
+          <Reveal
             key={group.id}
+            delay={(index % 2) * 100}
             className="rounded-2xl border border-zinc-200 p-5 sm:last:odd:col-span-2 dark:border-zinc-800 dark:bg-card"
           >
             <div className="flex items-center gap-3">
@@ -51,7 +53,7 @@ export function DevIcon({ locale }: { locale: Locale }) {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>

@@ -13,8 +13,13 @@ export function ProjectsPage({ locale }: { locale: Locale }) {
         className="mt-12 grid gap-6 md:grid-cols-2"
         aria-label={t.projectList}
       >
-        {getProjects(locale).map((project) => (
-          <ProjectCard key={project.slug} project={project} locale={locale} />
+        {getProjects(locale).map((project, index) => (
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            locale={locale}
+            delay={(index % 2) * 100}
+          />
         ))}
       </ul>
     </main>

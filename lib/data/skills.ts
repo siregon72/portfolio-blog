@@ -35,8 +35,8 @@ export const skillGroups: {
       },
       { name: "Ubuntu", logo: { file: "ubuntu", color: "bg-[#e95420]" } },
       {
-        name: "CachyOS",
-        logo: { file: "cachyos", color: "bg-[#008066] dark:bg-[#2dd4bf]" },
+        name: "Kali",
+        logo: { file: "kali", color: "bg-[#557c94] dark:bg-[#7fb0cc]" },
       },
     ],
   },

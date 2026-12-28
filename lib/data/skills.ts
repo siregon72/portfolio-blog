@@ -17,10 +17,12 @@ export const skillGroups: {
     label: "Network & Security",
     skills: [
       { name: "nftables" },
+      { name: "Suricata" },
       { name: "IPsec" },
       { name: "BIND 9" },
       { name: "DHCP" },
       { name: "tcpdump" },
+      { name: "Nmap" },
     ],
   },
   {
@@ -33,8 +35,8 @@ export const skillGroups: {
       },
       { name: "Ubuntu", logo: { file: "ubuntu", color: "bg-[#e95420]" } },
       {
-        name: "CachyOS",
-        logo: { file: "cachyos", color: "bg-[#008066] dark:bg-[#2dd4bf]" },
+        name: "Kali",
+        logo: { file: "kali", color: "bg-current", size: "size-5" },
       },
     ],
   },

@@ -4,6 +4,7 @@ import type { Project } from "@/lib/projects";
 import { FitAIOverview } from "@/components/FitAIOverview";
 import { ReverseEngineeringDetails } from "@/components/ReverseEngineeringDetails";
 import { HqBranchVpnDetails } from "@/components/HqBranchVpnDetails";
+import { IntrusionDetectionDetails } from "@/components/IntrusionDetectionDetails";
 
 export function ProjectDetails({
   project,
@@ -14,6 +15,10 @@ export function ProjectDetails({
 }) {
   if (project.caseStudy === "hq-branch-vpn") {
     return <HqBranchVpnDetails locale={locale} />;
+  }
+
+  if (project.caseStudy === "intrusion-detection") {
+    return <IntrusionDetectionDetails locale={locale} />;
   }
 
   if (project.caseStudy === "2048-reverse-engineering") {

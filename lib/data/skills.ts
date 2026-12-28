@@ -22,6 +22,7 @@ export const skillGroups: {
       { name: "BIND 9" },
       { name: "DHCP" },
       { name: "tcpdump" },
+      { name: "Nmap" },
     ],
   },
   {

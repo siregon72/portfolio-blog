@@ -38,6 +38,7 @@ export const skillGroups: {
         name: "Kali",
         logo: { file: "kali", color: "bg-current", size: "size-5" },
       },
+      { name: "Bash" },
     ],
   },
   {
@@ -79,16 +80,7 @@ export const skillGroups: {
         name: "Wireshark",
         logo: { file: "wireshark", color: "bg-[#1679a7] dark:bg-[#4db5e6]" },
       },
-      {
-        name: "Packet Tracer",
-        logo: {
-          file: "cisco",
-          color: "bg-current",
-          size: "h-4 w-5",
-        },
-      },
       { name: "Git", logo: { file: "git", color: "bg-[#f05032]" } },
-      { name: "GitHub", logo: { file: "github", color: "bg-current" } },
     ],
   },
 ];
